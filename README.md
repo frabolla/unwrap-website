@@ -8,9 +8,9 @@ Sito di [Unwrap](https://unwrapapp.it/), l'app per macOS e Windows che apre i fi
 
 | | Ultimi 7 giorni | Ultimi 30 giorni | Dall'inizio |
 |---|---:|---:|---:|
-| Mac | 2 | in raccolta | 39 |
+| Mac | 0 | in raccolta | 39 |
 | Windows | 0 | in raccolta | 20 |
-| **Totale** | 2 | in raccolta | 59 |
+| **Totale** | 0 | in raccolta | 59 |
 
 <!-- download-counter:end -->
 
