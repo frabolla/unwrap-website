@@ -6,6 +6,15 @@
     <description>Aggiornamenti di Unwrap (versione per il sito)</description>
     <language>it</language>
     <item>
+      <title>Unwrap 1.6</title>
+      <pubDate>Fri, 11 Dec 2026 20:46:27 -0000</pubDate>
+      <sparkle:version>34</sparkle:version>
+      <sparkle:shortVersionString>1.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+      <link>https://github.com/frabolla/unwrap-macOS-release/releases/tag/v1.6</link>
+      <enclosure url="https://github.com/frabolla/unwrap-macOS-release/releases/download/v1.6/Unwrap.dmg" sparkle:edSignature="ZF0voY7N+DUu2PfX5wuCxUzNPCDwcLHdalkTSaNN9jJzAspRljzK1Lbt7sojka8JHr4HS7pzof78PFNB/O6vBQ==" length="5309586" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Unwrap 1.5</title>
       <pubDate>Fri, 13 Nov 2026 14:22:43 -0000</pubDate>
       <sparkle:version>33</sparkle:version>
