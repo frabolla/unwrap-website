@@ -33,15 +33,8 @@
   const menu = document.querySelector('.menu');
   menu?.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
 
-  // La stessa fattura di esempio serve in più punti della pagina.
-  const invoice = document.getElementById('invoice');
-  if (invoice) all('[data-invoice]').forEach(el => el.append(invoice.content.cloneNode(true)));
-
   // Schede della finestra.
   const tabs = all('[role=tab]');
-  const title = document.getElementById('win-title');
-  const sub = document.getElementById('win-sub');
-  const tool = document.getElementById('win-tool');
   const pick = tab => {
     tabs.forEach(t => {
       const on = t === tab;
@@ -49,9 +42,6 @@
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
-    title.textContent = tab.textContent;
-    sub.textContent = tab.dataset.sub;
-    tool.textContent = tab.dataset.tool;
   };
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => pick(tab));
@@ -63,6 +53,11 @@
       next.focus();
     });
   });
+
+  // Le schermate delle altre schede si scaricano in anticipo, così il cambio è immediato.
+  addEventListener('load', () => all('[role=tabpanel] img').forEach(img => {
+    if (getComputedStyle(img).display !== 'none') img.loading = 'eager';
+  }));
 
   // Confronto XML / fattura.
   const range = document.getElementById('cmp');
