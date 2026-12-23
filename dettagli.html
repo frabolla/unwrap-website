@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dettagli tecnici — Unwrap</title>
+<meta name="description" content="Formati aperti da Unwrap, fatture italiane ed europee, verifica della firma, tempi, requisiti, privacy e limiti.">
+<link rel="canonical" href="https://unwrapapp.it/dettagli.html">
+<link rel="alternate" hreflang="it" href="https://unwrapapp.it/dettagli.html">
+<link rel="alternate" hreflang="en" href="https://unwrapapp.it/en/details.html">
+<link rel="alternate" hreflang="x-default" href="https://unwrapapp.it/dettagli.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unwrap">
+<meta property="og:url" content="https://unwrapapp.it/dettagli.html">
+<meta property="og:title" content="Dettagli tecnici — Unwrap">
+<meta property="og:description" content="Formati aperti da Unwrap, fatture italiane ed europee, verifica della firma, tempi, requisiti, privacy e limiti.">
+<meta property="og:image" content="https://unwrapapp.it/icon.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="icon-256.png">
+<script>try { const t = localStorage.getItem('unwrap-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="burger" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon-256.png" alt="" width="40" height="40"><span>Unwrap</span></a>
+    <nav class="links" aria-label="Principale">
+      <a href="index.html#fatture">Fatture</a>
+      <a href="index.html#schede">Schede e pagine</a>
+      <a href="index.html#funzioni">Funzioni</a>
+      <a href="index.html#domande">Domande</a>
+      <a href="dettagli.html" aria-current="page">Dettagli tecnici</a>
+    </nav>
+    <a class="round lang" href="en/details.html" lang="en" data-set-lang="en" aria-label="English version">EN</a>
+    <button class="round" id="theme" aria-label="Cambia tema chiaro o scuro"><svg class="i"><use href="#moon"/></svg></button>
+    <a class="btn small brandy" href="download.html">Scarica gratis</a>
+    <details class="menu">
+      <summary class="round" aria-label="Menu"><svg class="i"><use href="#burger"/></svg></summary>
+      <nav aria-label="Menu del telefono">
+        <a href="index.html">Home</a>
+        <a href="index.html#fatture">Fatture</a>
+        <a href="index.html#schede">Schede e pagine</a>
+        <a href="index.html#funzioni">Funzioni</a>
+        <a href="index.html#domande">Domande</a>
+        <a href="en/details.html" lang="en" data-set-lang="en">English</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="title soft">
+    <div class="wrap">
+      <h1>Dettagli tecnici</h1>
+      <p>Formati, controlli, tempi e limiti. Per chi vuole sapere esattamente cosa succede dietro il doppio clic.</p>
+    </div>
+  </div>
+  <nav class="toc" aria-label="In questa pagina"><div>
+    <a href="#formati">Formati</a><a href="#fatture">Fatture</a><a href="#firma">Firma</a><a href="#tempi">Tempi</a><a href="#piattaforme">Dispositivi</a><a href="#privacy">Privacy e rete</a><a href="#limiti">Limiti</a>
+  </div></nav>
+
+  <div class="tech">
+    <section id="formati">
+      <h2>Formati che apre</h2>
+      <p>Unwrap riconosce il contenuto dai byte del file, non dall'estensione. Accetta file fino a 256 MB.</p>
+      <table class="stack">
+        <thead><tr><th>Formato</th><th>Cosa fa</th></tr></thead>
+        <tbody>
+          <tr><td>.p7m</td><td>Buste CAdES / PKCS#7 <code>SignedData</code> in DER, Base64 e PEM. Anche una dentro l'altra, fino a 5 livelli.</td></tr>
+          <tr><td>Firme detached</td><td>La busta contiene solo la firma: Unwrap chiede il file originale e controlla che sia quello firmato.</td></tr>
+          <tr><td>.m7m e .tsd</td><td>Documento con marca temporale (<code>TimeStampedData</code>, RFC 5544).</td></tr>
+          <tr><td>.tsr</td><td>Sola marca temporale (RFC 3161): autorità, data, impronta e numero di serie.</td></tr>
+          <tr><td>.eml</td><td>Email e PEC, con dati di certificazione, allegati e vista in testo semplice. Le immagini remote sono bloccate finché non le chiedi.</td></tr>
+          <tr><td>PDF</td><td>Zoom, miniature, ricerca, testo selezionabile, file protetti da password.</td></tr>
+          <tr><td>XML, JSON, testo</td><td>Rientrati e colorati, con ricerca. Codifiche UTF-8, UTF-16 e Windows-1252.</td></tr>
+          <tr><td>Immagini</td><td>PNG, JPEG, GIF, BMP, WebP, TIFF e HEIC. Alcuni formati dipendono dal sistema.</td></tr>
+          <tr><td>Altri file</td><td>Si salvano o si aprono con l'app predefinita. Programmi e script non partono da soli.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="fatture">
+      <h2>Fatture elettroniche</h2>
+      <p>Le fatture italiane usano i fogli di stile ufficiali di AssoSoftware o dell'Agenzia delle Entrate. Unwrap ne scarica uno la prima volta, dopo il tuo permesso. Le fatture europee usano un'impaginazione interna e non scaricano nulla.</p>
+      <table class="stack">
+        <thead><tr><th>Formato</th><th>Dove si usa</th><th>Varianti</th></tr></thead>
+        <tbody>
+          <tr><td>FatturaPA</td><td>Italia</td><td>Ordinaria, verso la PA, semplificata (FPR12, FPA12, FSM10)</td></tr>
+          <tr><td>UBL 2.1</td><td>Rete Peppol, Germania, Danimarca, Romania</td><td>BIS Billing 3.0, XRechnung, OIOUBL, RO e-Factura, buste SBDH</td></tr>
+          <tr><td>UN/CEFACT CII</td><td>Germania, Francia</td><td>XRechnung CII</td></tr>
+          <tr><td>Factur-X, ZUGFeRD</td><td>Francia, Germania</td><td>1.0 e 2.x, anche dentro un PDF</td></tr>
+          <tr><td>Facturae</td><td>Spagna</td><td>3.2.x, anche con più fatture nello stesso file</td></tr>
+          <tr><td>KSeF</td><td>Polonia</td><td>FA(2) e FA(3)</td></tr>
+        </tbody>
+      </table>
+      <h3>Più fatture nello stesso file</h3>
+      <p>Per i file Facturae un selettore ti fa scegliere quale vedere. Su Mac funziona anche con FatturaPA.</p>
+      <h3>Allegati</h3>
+      <p>I file incorporati nella fattura si aprono, si salvano uno per uno o tutti insieme. Unwrap legge anche gli allegati compressi in ZIP con un solo file.</p>
+    </section>
+
+    <section id="firma">
+      <h2>Verifica della firma</h2>
+      <p>I dati di chi ha firmato si vedono subito, letti dal certificato e non ancora verificati. Il controllo parte solo quando premi «Verifica firma». Il risultato si salva in PDF A4.</p>
+      <table class="stack">
+        <thead><tr><th>Controllo</th><th>Cosa guarda</th></tr></thead>
+        <tbody>
+          <tr><td>Integrità</td><td>Il documento è rimasto uguale dopo la firma? Algoritmi RSA, RSA-PSS ed ECDSA.</td></tr>
+          <tr><td>Certificati</td><td>La catena arriva a una radice del sistema o alle Trusted List eIDAS, italiana o di tutta l'UE.</td></tr>
+          <tr><td>Uso del certificato</td><td>È un certificato fatto per firmare documenti?</td></tr>
+          <tr><td>Revoca</td><td>Stato attuale del certificato, chiesto ai servizi OCSP e CRL.</td></tr>
+          <tr><td>Marche temporali</td><td>Firma, corrispondenza con i dati e affidabilità dell'autorità (CAdES-T e .m7m).</td></tr>
+          <tr><td>Controfirme</td><td>Ogni firma apposta sopra un'altra firma ha il suo controllo.</td></tr>
+          <tr><td>Algoritmi deboli</td><td>Avviso per algoritmi e chiavi superati, per esempio SHA-1 o RSA sotto 2048 bit.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="tempi">
+      <h2>Tempi misurati</h2>
+      <div class="figs">
+        <div><b>7 ms</b><span>per estrarre un PDF di 400 pagine da un .p7m (6,6 MB)</span></div>
+        <div><b>40 ms</b><span>per estrarre un PDF da 40 MB</span></div>
+        <div><b>110 ms</b><span>circa per mostrare la prima fattura, dopo averne già aperte in passato</span></div>
+      </div>
+      <p>Misure di sviluppo su Mac, settembre 2026. Da allora ogni file si legge in un processo isolato, che aggiunge circa 7 ms a richiesta. I tempi cambiano con il computer e il documento.</p>
+    </section>
+
+    <section id="piattaforme">
+      <h2>Cosa c'è su ogni dispositivo</h2>
+      <p>Apertura, fatture, PEC, ricerca, verifica della firma, PDF ed estrazione in blocco sono ovunque. Qui trovi le differenze.</p>
+      <table class="stack" id="matrix">
+        <thead><tr><th>Funzione</th><th>Mac</th><th>Windows</th><th>iPhone e iPad</th><th>Android</th></tr></thead>
+        <tbody>
+          <tr><td>Schede</td><td>Sì</td><td>Sì</td><td>No</td><td>No</td></tr>
+          <tr><td>Più finestre</td><td>Sì</td><td>Sì</td><td>Su iPad</td><td>In arrivo sui tablet</td></tr>
+          <tr><td>Staccare una scheda</td><td>Sì</td><td>In arrivo</td><td>No</td><td>No</td></tr>
+          <tr><td>Anteprima nel gestore dei file</td><td>Sì</td><td>No</td><td>Sì</td><td>No</td></tr>
+          <tr><td>Libreria «I miei File»</td><td>No</td><td>No</td><td>Sì</td><td>Sì</td></tr>
+          <tr><td>Blocco dell'app</td><td>Touch ID o password</td><td>Windows Hello</td><td>Face ID, Touch ID o codice</td><td>In arrivo</td></tr>
+          <tr><td>Aggiornamenti</td><td>Nell'app</td><td>Nell'app</td><td>TestFlight</td><td>Nell'app</td></tr>
+          <tr><td>Requisiti</td><td>macOS 27, Apple Silicon</td><td>Windows 11, x64 o ARM64</td><td>iOS o iPadOS 18</td><td>Android 13</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy e rete</h2>
+      <p>I documenti si aprono in memoria, sul dispositivo. Non vengono mai inviati. Nell'app non ci sono pubblicità né tracciamento. Unwrap si collega a Internet solo in questi casi.</p>
+      <table class="stack">
+        <thead><tr><th>Quando</th><th>Cosa succede</th></tr></thead>
+        <tbody>
+          <tr><td>Prima fattura italiana</td><td>Scarica il foglio di stile, dopo il tuo permesso.</td></tr>
+          <tr><td>Verifica della firma</td><td>Contatta Trusted List e servizi di revoca. Partono solo dati dei certificati.</td></tr>
+          <tr><td>Immagini di un'email</td><td>Le carica solo se premi «Carica immagini».</td></tr>
+          <tr><td>Aggiornamenti</td><td>Li cerca una volta al mese. Puoi cambiare frequenza o disattivarli.</td></tr>
+          <tr><td>Link esterni</td><td>Si aprono nel browser quando li tocchi.</td></tr>
+        </tbody>
+      </table>
+      <h3>File sospetti</h3>
+      <p>Su Mac, Windows e Android la lettura avviene in un processo separato. Fatture ed email si mostrano senza eseguire script.</p>
+    </section>
+
+    <section id="limiti">
+      <h2>Limiti da conoscere</h2>
+      <p>La verifica della firma è informativa: non è una validazione con valore legale e non copre la conservazione a lungo termine (LTV).</p>
+      <p>Le buste cifrate vengono riconosciute ma non aperte, perché serve la chiave del destinatario.</p>
+      <p>La fattura impaginata è una vista leggibile. Unwrap non controlla che i dati siano corretti e non ricalcola i totali.</p>
+      <p>L'installer per Windows non ha ancora una firma Authenticode, quindi Windows può mostrare un avviso.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="index.html"><img src="icon-256.png" alt="" width="40" height="40"><span>Unwrap</span></a><p>Apre file firmati, fatture elettroniche e PEC. Un'app indipendente, fatta in Italia.</p></div>
+    <div><b>L'app</b><a href="download.html">Scarica</a><a href="index.html#funzioni">Funzioni</a><a href="dettagli.html">Dettagli tecnici</a></div>
+    <div><b>Altro</b><a href="mailto:francesco.tarini@gmail.com?subject=Unwrap%20-%20Assistenza">Assistenza</a><a href="https://www.paypal.com/paypalme/ftarini">Offri un caffè</a><a href="privacy.html">Privacy</a></div>
+  </div>
+  <p>© 2026 <a href="https://tarini.eu/">Francesco Tarini</a></p>
+</footer>
+
+<script src="home.js"></script>
+</body>
+</html>

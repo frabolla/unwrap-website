@@ -3,464 +3,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Unwrap — P7M, E-Invoice and PEC Viewer">Unwrap — P7M, Fatture Elettroniche e PEC Viewer</title>
-<link rel="icon" type="image/png" href="icon-256.png">
-<link rel="apple-touch-icon" href="icon-256.png">
-<meta name="description" content="App per macOS, Windows, Android, iPhone e iPad che apre velocemente i file firmati .p7m e .m7m, le fatture elettroniche XML (italiane ed europee) e i messaggi PEC .eml.">
+<title>Unwrap — Apri .p7m, fatture elettroniche e PEC</title>
+<meta name="description" content="Apre in un attimo file firmati .p7m, fatture elettroniche e PEC. Gratis e senza pubblicità, per Mac, Windows, Android, iPhone e iPad.">
 <link rel="canonical" href="https://unwrapapp.it/">
+<link rel="alternate" hreflang="it" href="https://unwrapapp.it/">
+<link rel="alternate" hreflang="en" href="https://unwrapapp.it/en/">
+<link rel="alternate" hreflang="x-default" href="https://unwrapapp.it/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unwrap">
 <meta property="og:url" content="https://unwrapapp.it/">
-<meta property="og:title" content="Unwrap — P7M, Fatture Elettroniche e PEC Viewer">
-<meta property="og:description" content="App per macOS, Windows, Android, iPhone e iPad che apre velocemente i file firmati .p7m e .m7m, le fatture elettroniche XML (italiane ed europee) e i messaggi PEC .eml.">
+<meta property="og:title" content="Unwrap — Apri .p7m, fatture elettroniche e PEC">
+<meta property="og:description" content="Apre in un attimo file firmati .p7m, fatture elettroniche e PEC. Gratis e senza pubblicità, per Mac, Windows, Android, iPhone e iPad.">
 <meta property="og:image" content="https://unwrapapp.it/icon.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="icon-256.png">
 <script>
-  // La lingua va impostata prima del rendering: non si vede l'italiano per un attimo
-  // e un link come #faq-tecnica-en trova la sezione già visibile.
-  var initialLang = (location.hash.match(/-(it|en)$/) || [])[1];
-  try {
-    var savedTheme = localStorage.getItem('unwrap-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-    if (!initialLang) initialLang = localStorage.getItem('unwrap-lang');
-  } catch (e) {}
-  if (initialLang === 'en') document.documentElement.lang = 'en';
+  // I vecchi link alla domanda tecnica portano alla pagina dei dettagli.
+  if (location.hash === '#faq-tecnica-it') location.replace('dettagli.html');
+  if (location.hash === '#faq-tecnica-en') location.replace('en/details.html');
+  // Chi ha scelto l'inglese ritrova l'inglese.
+  try { if (localStorage.getItem('unwrap-lang') === 'en') location.replace('en/' + location.hash); } catch (e) {}
 </script>
-<link rel="stylesheet" href="site.css">
+<script>try { const t = localStorage.getItem('unwrap-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand-link" href="index.html">
-      <img class="brand-icon" src="icon-256.png" alt="Unwrap">
-      <span>Unwrap</span>
-    </a>
-    <div class="toolbar-controls">
-      <nav class="header-nav" aria-label="Navigazione">
-        <a href="index.html" class="active">Home</a>
-        <a href="download.html">Download</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-      <div class="lang-toggle">
-        <button type="button" id="btn-it" class="active" onclick="setLang('it')">Italiano</button>
-        <button type="button" id="btn-en" onclick="setLang('en')">English</button>
-      </div>
-      <button type="button" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Cambia tema" aria-label="Cambia tema">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle class="theme-core" cx="12" cy="12" r="5" fill="currentColor"/>
-          <circle class="theme-cut" cx="16" cy="8" r="7"/>
-          <g class="theme-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-          </g>
-        </svg>
-      </button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="both" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="burger" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="stackd" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.500 6H9l2 2.500h8.500A1.500 1.500 0 0 1 21 10v7.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500ZM12 11v5m-2.200-2 2.200 2.200 2.200-2.200"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20c3-6 5-12 8-12 2.500 0-1 7 1 7s2-3 3.500-3 .5 3 3.500 3M4 20h16"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 5 5.500V11c0 4.500 3 8 7 10 4-2 7-5.500 7-10V5.500ZM9 12l2.200 2.200L15.300 10"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+  <symbol id="pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6ZM14 3v4h4M9 12h6M9 15.500h6"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="m19 11-7.500 7.500a4.500 4.500 0 0 1-6.400-6.400L13 4.300a3 3 0 0 1 4.200 4.200l-7.700 7.700a1.500 1.500 0 0 1-2.100-2.100L14 7.500"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.500" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="books" viewBox="0 0 24 24"><rect x="3.500" y="4" width="4.500" height="16" rx="1"/><rect x="8" y="4" width="4.500" height="16" rx="1"/><path d="m13.500 5.500 4-1.200 4 14.500-4 1.200Z"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4ZM3 7.500h18V11H3ZM12 7.500V20M12 7.500S11 3.500 8.500 3.500a2 2 0 0 0 0 4ZM12 7.500s1-4 3.500-4a2 2 0 0 1 0 4Z"/></symbol>
+  <symbol id="tap" viewBox="0 0 24 24"><path d="M9 11.500V5.500a1.800 1.800 0 0 1 3.600 0V11l4.900 1.200A2.500 2.500 0 0 1 19.400 15l-.8 4a2.500 2.500 0 0 1-2.500 2h-3.600a3 3 0 0 1-2.300-1.100L5.800 14.600c-1-1.400.9-2.800 2-1.800L9 14"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4.500" y="5" width="15" height="10.500" rx="1.500"/><path d="M2.500 19h19"/></symbol>
+  <symbol id="desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M12 16v4M8 20h8"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></symbol>
+  <symbol id="tablet" viewBox="0 0 24 24"><rect x="2.500" y="4" width="13" height="16" rx="2"/><rect x="14" y="9" width="7.500" height="12" rx="1.800" fill="var(--surface)"/></symbol>
+</svg>
+
+<template id="invoice">
+  <div class="sheet">
+    <header>
+      <div><h4>Fattura 128/2026</h4><span class="r">del 14 dicembre 2026</span></div>
+      <div style="text-align:right"><b>Falegnameria Aurora S.r.l.</b><br><span class="r">Via dei Tigli 12, Treviso</span></div>
+    </header>
+    <div class="who">
+      <div><span>Fornitore</span><b>Falegnameria Aurora S.r.l.</b>P.IVA 01234567890</div>
+      <div><span>Cliente</span><b>Studio Bianchi</b>P.IVA 09876543210</div>
     </div>
+    <table>
+      <thead><tr><th>Descrizione</th><th>Q.tà</th><th>Prezzo</th><th>Importo</th></tr></thead>
+      <tbody>
+        <tr><td>Libreria in rovere su misura</td><td>1</td><td>800,00</td><td>800,00</td></tr>
+        <tr><td>Montaggio in studio (ore)</td><td>5</td><td>30,00</td><td>150,00</td></tr>
+        <tr><td>Trasporto</td><td>1</td><td>50,00</td><td>50,00</td></tr>
+      </tbody>
+    </table>
+    <div class="tot">
+      <p><span>Imponibile</span><span>1.000,00 €</span></p>
+      <p><span>IVA 22%</span><span>220,00 €</span></p>
+      <p><span>Totale</span><span>1.220,00 €</span></p>
+    </div>
+    <div class="pay"><b>Pagamento</b><br>Bonifico entro il 13 gennaio 2027<br><span class="r">IBAN IT60 X054 2811 1010 0000 0123 456</span></div>
+  </div>
+</template>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon-256.png" alt="" width="40" height="40"><span>Unwrap</span></a>
+    <nav class="links" aria-label="Principale">
+      <a href="#fatture">Fatture</a>
+      <a href="#schede">Schede e pagine</a>
+      <a href="#funzioni">Funzioni</a>
+      <a href="#domande">Domande</a>
+      <a href="dettagli.html">Dettagli tecnici</a>
+    </nav>
+    <a class="round lang" href="en/" lang="en" data-set-lang="en" aria-label="English version">EN</a>
+    <button class="round" id="theme" aria-label="Cambia tema chiaro o scuro"><svg class="i"><use href="#moon"/></svg></button>
+    <a class="btn small brandy" href="download.html">Scarica gratis</a>
+    <details class="menu">
+      <summary class="round" aria-label="Menu"><svg class="i"><use href="#burger"/></svg></summary>
+      <nav aria-label="Menu del telefono">
+        <a href="#fatture">Fatture</a>
+        <a href="#schede">Schede e pagine</a>
+        <a href="#funzioni">Funzioni</a>
+        <a href="#domande">Domande</a>
+        <a href="dettagli.html">Dettagli tecnici</a>
+        <a href="en/" lang="en" data-set-lang="en">English</a>
+      </nav>
+    </details>
   </div>
 </header>
 
 <main>
-  <!-- ======================= ITALIANO ======================= -->
-  <div data-lang="it">
-    <section class="hero-section">
-      <h1>Unwrap — P7M, Fatture e PEC Viewer</h1>
-      <p class="subtitle"><strong>Apri in un attimo i file firmati <code>.p7m</code> e <code>.m7m</code>, le fatture elettroniche e i messaggi PEC.</strong><br>Disponibile per macOS, Windows, Android, iPhone e iPad.</p>
-      <div class="download-row">
-        <a class="download-btn" href="download.html">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M4.5 16.5V18a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="dl-text"><strong>Scarica Unwrap — Tutte le release</strong><small>macOS &middot; Windows &middot; Android &middot; iOS e iPadOS (Beta)</small></span>
-        </a>
-      </div>
-      <p class="download-meta">Attualmente in <strong>beta</strong> e <strong>gratuita</strong> &middot; Sarà supportata da donazioni volontarie e pubblicità interna all'app &middot; <a href="download.html">Vai alla pagina di download &rarr;</a></p>
-      <p class="hero-lead">Con un doppio clic sul computer o un tocco su telefono e tablet, Unwrap apre la
-      busta firmata e mostra subito il documento che contiene: un PDF sfogliabile, una
-      fattura elettronica impaginata su fogli A4 (italiana o europea), un messaggio PEC con
-      i suoi allegati, un file XML o JSON colorato, un testo o un'immagine — senza il solito
-      giro verifica &rarr; estrazione &rarr; salvataggio con altri programmi. Tutto viene
-      elaborato in memoria sul tuo dispositivo: nessun documento viene mai inviato in rete.</p>
-    </section>
+  <section class="hero">
+    <h1>Doppio clic.<br>Ed è già aperto.</h1>
+    <p class="lead">File .p7m, fatture elettroniche e PEC si aprono al volo, belli da leggere. Gratis, su computer, telefono e tablet.</p>
+    <a class="btn" href="download.html">Scarica gratis</a>
+    <small>Senza pubblicità. Senza account.</small>
 
-    <h2>Funzionalità e particolarità</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <div class="stage">
+      <div class="win">
+        <div class="bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div><b id="win-title">Fattura 128.xml.p7m</b><span id="win-sub">Pagina 1 di 2 · Firmato da Marta Rossi</span></div>
+          <em id="win-tool">Fattura: AssoSoftware</em>
         </div>
-        <h3>Apertura immediata, senza passaggi inutili</h3>
-        <p>Riconosce il contenuto reale guardando direttamente i byte del file, non solo l'estensione. Apre buste <code>.p7m</code> (anche annidate una dentro l'altra) e contenitori <code>.m7m</code> mostrando all'istante il documento pronto da leggere, salvare o stampare.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+        <div class="tabs" role="tablist" aria-label="Documenti aperti">
+          <button role="tab" id="t1" aria-controls="v1" aria-selected="true" data-sub="Pagina 1 di 2 · Firmato da Marta Rossi" data-tool="Fattura: AssoSoftware">Fattura 128.xml.p7m</button>
+          <button role="tab" id="t2" aria-controls="v2" aria-selected="false" tabindex="-1" data-sub="Pagina 1 di 3 · Firmato da Luca Bianchi" data-tool="Adatta alla finestra">Contratto.pdf.p7m</button>
+          <button role="tab" id="t3" aria-controls="v3" aria-selected="false" tabindex="-1" data-sub="Messaggio PEC con 2 allegati" data-tool="Testo semplice">Conferma ordine.eml</button>
         </div>
-        <h3>Fatture elettroniche italiane ed europee in A4</h3>
-        <p>Impagina come un vero foglio A4 leggibile e stampabile sia le fatture italiane (<strong>FatturaPA</strong>, con i fogli di stile ufficiali <em>AssoSoftware</em> o <em>Agenzia delle Entrate</em>) sia i formati europei (<strong>UBL/Peppol</strong>, <strong>XRechnung</strong>, <strong>CII</strong>, <strong>Factur-X / ZUGFeRD</strong>, <strong>Facturae</strong>, <strong>KSeF</strong>). Con riepilogo immediato di cliente, fornitore, importi e IBAN.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </div>
-        <h3>Messaggi email e PEC (<code>.eml</code>)</h3>
-        <p>Legge i messaggi di posta elettronica e le buste di Posta Elettronica Certificata in una vista protetta (senza script né immagini traccianti dalla rete). Mostra mittente, destinatari, testo e dati di certificazione, aprendo con un tocco gli allegati <code>.p7m</code> e le fatture.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <h3>Firmatari e verifica della firma su richiesta</h3>
-        <p>Elenca subito i firmatari con i dati letti dal certificato (nome, codice fiscale, organizzazione, validità, marca temporale). Quando vuoi approfondire, il comando <em>Verifica firma</em> controlla integrità, Trusted List eIDAS, stato di revoca (OCSP/CRL) e marche, con rapporto in PDF A4.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
-        </div>
-        <h3>Strumenti su misura per Desktop e Mobile</h3>
-        <p>Su <strong>Mac e Windows</strong> lavori con schede o finestre multiple, miniature, trascinamento diretto ed <strong>estrazione in blocco</strong> (anche convertendo le fatture in PDF in automatico), con anteprima <strong>Quick Look</strong>. Su <strong>iPhone, iPad e Android</strong> hai la libreria <em>I miei File</em> e i <em>Recenti</em>.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <h3>Esportazione in PDF, stampa e privacy locale</h3>
-        <p>Salva il file originale estratto oppure esporta in <strong>PDF A4</strong> e stampa fatture, testi, XML, JSON, immagini e rapporti di verifica. Il documento estratto resta sempre nella memoria locale del dispositivo finché non scegli tu di salvarlo o condividerlo.</p>
-      </div>
-    </div>
 
-    <h2>Come iniziare</h2>
-    <div class="steps-grid">
-      <div class="step-card">
-        <span class="step-badge">1</span>
-        <h3>Scarica la versione per il tuo dispositivo</h3>
-        <p>Visita la <a href="download.html">pagina delle release</a> per scaricare Unwrap per <strong>macOS</strong>, <strong>Windows</strong>, <strong>Android</strong> o per partecipare alla beta per <strong>iPhone e iPad</strong> su Apple TestFlight.</p>
-      </div>
-      <div class="step-card">
-        <span class="step-badge">2</span>
-        <h3>Apri i file con un doppio clic o un tocco</h3>
-        <p>Su Windows il doppio clic apre già i file dopo l'installazione; su Mac puoi associarlo da <em>Ottieni informazioni &rarr; Apri con</em> o premere spazio per Quick Look. Su smartphone e tablet apri i file da <em>File</em>, dalla posta o dall'app.</p>
-      </div>
-      <div class="step-card">
-        <span class="step-badge">3</span>
-        <h3>Leggi, salva, esporta in PDF o verifica</h3>
-        <p>Consulta subito il documento o la fattura impaginata, passa dalla vista A4 al codice XML originale quando vuoi, salva o trascina fuori il file estratto e avvia la verifica della firma solo quando ti serve.</p>
-      </div>
-    </div>
-
-    <h2>Domande frequenti</h2>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary class="faq-summary">
-          <span>Cos'è un file .p7m (o .m7m)?</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p>Un file <code>.p7m</code> è un documento (PDF, fattura elettronica, XML, immagine…) racchiuso in una «busta» firmata digitalmente secondo lo standard CAdES/PKCS#7, usato in Italia e in Europa per fatture elettroniche, PEC, contratti e atti della Pubblica Amministrazione. Un file <code>.m7m</code> è invece un contenitore che abbina al documento una o più marche temporali (RFC 5544). Unwrap apre entrambi e mostra subito il contenuto.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-summary">
-          <span>Requisiti di sistema</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p><strong>Mac:</strong> macOS 27 «Golden Gate» o successivo, con Apple Silicon.<br>
-          <strong>Windows:</strong> Windows 11, processore x64 o ARM64.<br>
-          <strong>Android:</strong> Android 13 o successivo (smartphone e tablet).<br>
-          <strong>iOS / iPadOS:</strong> iOS 18 o successivo (iPhone e iPad, tramite TestFlight).<br>
-          Tutti i dettagli e i requisiti completi sono descritti nella <a href="download.html">pagina di download</a>.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-summary">
-          <span>I miei file lasciano il dispositivo?</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p>No: l'apertura, l'estrazione e la lettura avvengono interamente in locale nella memoria del tuo dispositivo. La rete viene usata solo su tua richiesta per scaricare la prima volta il foglio di stile delle fatture italiane, per la verifica facoltativa della firma (OCSP/CRL e Trusted List eIDAS), per il controllo degli aggiornamenti (disattivabile) e per aprire i link esterni.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-summary">
-          <span>Quanto costa Unwrap? Come viene sostenuta?</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p>Unwrap è attualmente in <strong>beta</strong> ed è <strong>completamente gratuita</strong>. Per sostenerne lo sviluppo indipendente e i costi di mantenimento nel tempo, l'app è e sarà supportata da <strong>donazioni volontarie</strong> (tramite un link PayPal esterno, mai obbligatorio) e da <strong>pubblicità interna all'app</strong>.</p>
-        </div>
-      </details>
-
-      <details class="faq-item" id="faq-tecnica-it">
-        <summary class="faq-summary">
-          <span>Quali tipi di file, formati e verifiche è in grado di aprire l'applicazione? (Dettagli tecnici)</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p style="color: var(--muted); font-size: 14.5px;">Unwrap analizza direttamente i byte del file (fino a 256 MB) anziché fidarsi della sola estensione, ed è progettata per gestire buste crittografiche, fatture elettroniche, messaggi di posta e documenti d'ufficio:</p>
-          <div class="tech-grid">
-            <div class="tech-box">
-              <strong>1. Buste firmate e contenitori</strong>
-              <p>Apre buste <code>.p7m</code> (<strong>CAdES / PKCS#7 <code>SignedData</code></strong>) nelle codifiche <strong>DER</strong> binaria, <strong>Base64</strong> e <strong>PEM</strong>, incluse le strutture BER a lunghezza indefinita.</p>
-              <p>Gestisce <strong>buste annidate</strong> (es. <code>.pdf.p7m.p7m</code>) fino a 5 livelli mostrando i firmatari di ciascuna busta, <strong>firme <em>detached</em></strong> (buste con sola firma, verificando crittograficamente che il file originale scelto dall'utente sia proprio quello firmato), contenitori marcati temporalmente <strong><code>.m7m</code></strong> (<code>TimeStampedData</code>, RFC 5544) e firme <strong>CAdES-T</strong>. Supporta algoritmi <strong>RSA</strong>, <strong>RSA-PSS</strong> ed <strong>ECDSA</strong>. <em>(Le buste cifrate <code>EnvelopedData</code> non sono supportate).</em></p>
-            </div>
-            <div class="tech-box">
-              <strong>2. Fatture elettroniche (IT ed UE)</strong>
-              <p><strong>FatturaPA (Italia):</strong> fatture ordinarie, verso la PA e semplificate (<code>FPR12</code>, <code>FPA12</code>, <code>FSM10</code>), impaginate in A4 con i fogli di stile XSLT ufficiali <em>AssoSoftware</em> o <em>Agenzia delle Entrate</em>, oppure consultabili come XML originale.</p>
-              <p><strong>Formati europei (EN 16931 e nazionali):</strong> impaginazione A4 integrata (senza download esterni) per <strong>UBL 2.1</strong> (rete <strong>Peppol BIS 3.0</strong>, <strong>XRechnung UBL</strong>, <strong>OIOUBL</strong>, <strong>RO e-Factura</strong>, anche in busta <strong>Peppol SBDH</strong>), <strong>UN/CEFACT CII</strong> (<strong>XRechnung CII</strong>, Francia), <strong>Factur-X / ZUGFeRD 1.0 e 2.x</strong> (anche estraendo l'XML incorporato nei PDF ibridi su Mac, Windows e iOS), <strong>Facturae 3.2.x</strong> (Spagna, inclusi i lotti multi-fattura) e <strong>KSeF FA(2)/FA(3)</strong> (Polonia).</p>
-            </div>
-            <div class="tech-box">
-              <strong>3. Email, PEC e documenti estratti</strong>
-              <p><strong>Email e PEC (<code>.eml</code>, <code>postacert.eml</code>):</strong> legge intestazioni, testo (in una vista isolata senza script né immagini remote), dati di certificazione PEC (<code>daticert.xml</code>) e permette di aprire tutti gli allegati.</p>
-              <p><strong>Formati visualizzati direttamente:</strong> <strong>PDF</strong> (zoom, miniature, ricerca, stampa), <strong>XML</strong> e <strong>JSON</strong> (formattati con indentazione e sintassi colorata), <strong>testo</strong> (UTF-8, UTF-16 con BOM, Windows-1252) e <strong>immagini</strong> (PNG, JPEG, GIF, BMP, WebP, HEIC/AVIF fino a 40 MP). Qualsiasi altro formato viene estratto per essere salvato o aperto con l'app predefinita, con blocco di sicurezza contro l'avvio involontario di eseguibili o script (<code>.exe</code>, <code>.bat</code>, <code>.apk</code>, <code>.sh</code>).</p>
-            </div>
-            <div class="tech-box">
-              <strong>4. Verifiche crittografiche (su richiesta)</strong>
-              <p><strong>Integrità e catena di fiducia:</strong> verifica l'impronta crittografica (<em>digest</em>) e la firma matematica del documento; ricostruisce la catena dei certificati (scaricando eventuali intermedi via <strong>AIA</strong>) fino alle radici di sistema o alle <strong>Trusted List ufficiali eIDAS</strong> (lista italiana <strong>AgID</strong> o liste di <strong>tutta l'UE</strong>, comprese le serie storiche dei servizi qualificati).</p>
-              <p><strong>Idoneità, revoca e marche temporali:</strong> controlla l'uso consentito del certificato (<code>Key Usage</code> / <code>EKU</code>), interroga i servizi <strong>OCSP</strong> e <strong>CRL</strong> per verificare lo stato di revoca, e valida le <strong>marche temporali</strong> (CAdES-T e <code>.m7m</code>, inclusi metadati protetti e catene di marche successive). <em>La verifica ha valore tecnico informativo e non sostituisce una validazione legale LTV.</em></p>
-            </div>
+        <div class="view" id="v1" role="tabpanel" aria-labelledby="t1">
+          <div class="thumbs" aria-hidden="true"><i class="on"></i>1<i></i>2</div>
+          <div class="desk"><div class="paper" data-invoice></div></div>
+          <div class="side">
+            <div class="box"><b>Dati Fornitore</b><p><span>Nome</span><strong>Falegnameria Aurora</strong></p><p><span>P.IVA</span><strong>01234567890</strong></p><p><span>Fattura</span><strong>128/2026</strong></p></div>
+            <div class="box"><b>Dati Cliente</b><p><span>Nome</span><strong>Studio Bianchi</strong></p><p><span>P.IVA</span><strong>09876543210</strong></p></div>
+            <div class="box"><b>Firmatario</b><p class="seal" style="justify-content:start"><strong>Marta Rossi</strong></p></div>
+            <div class="fake">Verifica firma…</div>
           </div>
         </div>
-      </details>
-    </div>
 
-    <h2>Assistenza e Sostegno</h2>
-    <div class="support-grid">
-      <div class="card support-card">
-        <div class="card-content">
-          <strong>Hai un problema o una domanda?</strong>
-          <p>Scrivimi direttamente per segnalare problemi, suggerire nuovi formati o chiedere aiuto: rispondo personalmente a ogni messaggio.</p>
-        </div>
-        <div class="support-action">
-          <a class="btn-secondary" href="mailto:francesco.tarini@gmail.com?subject=Unwrap%20-%20Assistenza">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>Scrivimi un'email</span>
-          </a>
-        </div>
-      </div>
-      <div class="card support-card">
-        <div class="card-content">
-          <strong>Ti è utile? Offrimi un caffè ☕</strong>
-          <p>Unwrap è attualmente in beta e gratuita, sviluppata in modo indipendente; sarà sostenuta da donazioni volontarie e pubblicità interna all'app. Se ti fa risparmiare tempo, una donazione libera aiuta a mantenerla aggiornata.</p>
-        </div>
-        <div class="support-action">
-          <a class="donate-btn" href="https://www.paypal.com/paypalme/ftarini" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" x2="6" y1="1" y2="4"/><line x1="10" x2="10" y1="1" y2="4"/><line x1="14" x2="14" y1="1" y2="4"/></svg>
-            <span>Dona con PayPal</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <footer>Unwrap &middot; app indipendente, sviluppata da <a href="https://tarini.eu/">Francesco Tarini</a> 🇮🇹 &middot; <a href="download.html">Download e Release</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
-  </div>
-
-  <!-- ======================= ENGLISH ======================= -->
-  <div data-lang="en">
-    <section class="hero-section">
-      <h1>Unwrap — P7M, E-Invoice and PEC Viewer</h1>
-      <p class="subtitle"><strong>Open digitally signed <code>.p7m</code> and <code>.m7m</code> files, electronic invoices, and PEC emails in an instant.</strong><br>Available for macOS, Windows, Android, iPhone, and iPad.</p>
-      <div class="download-row">
-        <a class="download-btn" href="download.html">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M4.5 16.5V18a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="dl-text"><strong>Download Unwrap — All Releases</strong><small>macOS &middot; Windows &middot; Android &middot; iOS &amp; iPadOS (Beta)</small></span>
-        </a>
-      </div>
-      <p class="download-meta">Currently in <strong>beta</strong> and <strong>free</strong> &middot; Will be supported by voluntary donations and in-app advertising &middot; <a href="download.html">Go to the download page &rarr;</a></p>
-      <p class="hero-lead">With a double-click on your computer or a tap on your phone or tablet, Unwrap opens
-      the signed envelope and immediately displays the document inside: a multi-page PDF, an
-      A4-formatted electronic invoice (Italian or European), a PEC certified email with its
-      attachments, syntax-highlighted XML or JSON, searchable text, or an image — skipping
-      the tedious verify &rarr; extract &rarr; save routine of traditional tools. Everything is
-      processed in memory on your device: no file ever leaves your device.</p>
-    </section>
-
-    <h2>Features and highlights</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <h3>Instant opening, zero friction</h3>
-        <p>Detects the true file type by inspecting raw file bytes rather than relying on the extension alone. Opens <code>.p7m</code> envelopes (even nested multiple times) and <code>.m7m</code> containers, showing the inner document ready to read, save, or print.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
-        </div>
-        <h3>Italian &amp; European e-invoices in A4</h3>
-        <p>Renders both Italian e-invoices (<strong>FatturaPA</strong>, using official <em>AssoSoftware</em> or <em>Revenue Agency</em> XSLT stylesheets) and European formats (<strong>UBL/Peppol</strong>, <strong>XRechnung</strong>, <strong>CII</strong>, <strong>Factur-X / ZUGFeRD</strong>, <strong>Facturae</strong>, <strong>KSeF</strong>) as clean, printable A4 pages, with customer and IBAN copy-ready.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </div>
-        <h3>Email and PEC messages (<code>.eml</code>)</h3>
-        <p>Reads standard emails and Italian Certified Email (<code>postacert.eml</code>) envelopes in a closed, privacy-safe view with no scripts or tracking images. Displays headers, body, and PEC certification data, letting you open <code>.p7m</code> or invoice attachments with a single tap.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <h3>Signers and signature verification on demand</h3>
-        <p>Immediately lists signers and certificate metadata (name, tax ID, organization, validity, timestamp). Whenever needed, <em>Verify Signature</em> checks document integrity, trust chains (system roots &amp; <strong>eIDAS Trusted Lists</strong>), revocation status (OCSP/CRL), and timestamps, with an A4 PDF report.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
-        </div>
-        <h3>Tailored for Desktop and Mobile</h3>
-        <p>On <strong>Mac and Windows</strong>, work with multiple tabs or windows, page thumbnails, drag-and-drop, and <strong>batch extraction</strong> for entire folders (optionally generating invoice PDFs), with <strong>Quick Look</strong>. On <strong>iPhone, iPad, and Android</strong>, organize files in <em>My Files</em> and <em>Recent</em>.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon-wrap" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <h3>PDF export, printing, and 100% local privacy</h3>
-        <p>Save the extracted original file, or export to <strong>A4 PDF</strong> and print invoices, text, XML, JSON, images, and verification reports. Extracted content stays in local device memory until you explicitly choose to save or share it.</p>
-      </div>
-    </div>
-
-    <h2>Getting Started</h2>
-    <div class="steps-grid">
-      <div class="step-card">
-        <span class="step-badge">1</span>
-        <h3>Download the release for your device</h3>
-        <p>Visit the <a href="download.html">releases page</a> to download Unwrap for <strong>macOS</strong>, <strong>Windows</strong>, <strong>Android</strong>, or to join the <strong>iPhone and iPad</strong> beta on Apple TestFlight.</p>
-      </div>
-      <div class="step-card">
-        <span class="step-badge">2</span>
-        <h3>Open files with a double-click or a tap</h3>
-        <p>On Windows, double-clicking opens files right away; on Mac, set Unwrap as default via <em>Get Info &rarr; Open with</em> or press space for Quick Look. On phones and tablets, open files from <em>Files</em>, your mail app, or Unwrap.</p>
-      </div>
-      <div class="step-card">
-        <span class="step-badge">3</span>
-        <h3>Read, save, export to PDF, or verify</h3>
-        <p>Read the document or formatted invoice right away, switch between the A4 layout and raw XML whenever you like, save or drag out the extracted file, and run a full signature check whenever needed.</p>
-      </div>
-    </div>
-
-    <h2>FAQ</h2>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary class="faq-summary">
-          <span>What is a .p7m (or .m7m) file?</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p>A <code>.p7m</code> file is a document (PDF, e-invoice, XML, image…) wrapped in a digitally signed &ldquo;envelope&rdquo; following the CAdES/PKCS#7 standard, widely used in Italy and across Europe for electronic invoices, certified email (PEC), contracts, and public administration records. An <code>.m7m</code> file is a container that bundles a document with one or more cryptographic timestamps (RFC 5544). Unwrap opens both and displays the content immediately.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-summary">
-          <span>System requirements</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p><strong>Mac:</strong> macOS 27 &ldquo;Golden Gate&rdquo; or later, Apple Silicon.<br>
-          <strong>Windows:</strong> Windows 11, x64 or ARM64 processor.<br>
-          <strong>Android:</strong> Android 13 or later (smartphones and tablets).<br>
-          <strong>iOS / iPadOS:</strong> iOS 18 or later (iPhone and iPad, via TestFlight).<br>
-          Full details and prerequisites are available on the <a href="download.html">download page</a>.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-summary">
-          <span>Does my data leave the device?</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p>No: opening, extracting, and reading happen entirely on-device in local memory. Network access is only used on demand to download the Italian invoice stylesheet once, to run optional signature verification (OCSP/CRL and eIDAS Trusted Lists), to check for app updates (can be turned off), and to open external links.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-summary">
-          <span>How much does Unwrap cost? How is it supported?</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p>Unwrap is currently in <strong>beta</strong> and is <strong>completely free</strong>. To sustain independent development and ongoing maintenance costs, the app is and will be supported by <strong>voluntary donations</strong> (via an optional external PayPal link) and <strong>in-app advertising</strong>.</p>
-        </div>
-      </details>
-
-      <details class="faq-item" id="faq-tecnica-en">
-        <summary class="faq-summary">
-          <span>Which file types, formats, and verifications can the application open? (Technical details)</span>
-          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="faq-answer">
-          <p style="color: var(--muted); font-size: 14.5px;">Unwrap inspects raw file bytes (up to 256 MB) rather than trusting file extensions alone, and is built to handle cryptographic envelopes, electronic invoices, email messages, and office documents:</p>
-          <div class="tech-grid">
-            <div class="tech-box">
-              <strong>1. Signed envelopes &amp; containers</strong>
-              <p>Opens <code>.p7m</code> envelopes (<strong>CAdES / PKCS#7 <code>SignedData</code></strong>) encoded in binary <strong>DER</strong>, <strong>Base64</strong>, and <strong>PEM</strong>, including indefinite-length BER structures.</p>
-              <p>Handles <strong>nested envelopes</strong> (e.g. <code>.pdf.p7m.p7m</code>) up to 5 levels deep while listing signers for every layer, <strong><em>detached</em> signatures</strong> (prompting for the original data file and verifying its cryptographic digest), timestamped <strong><code>.m7m</code></strong> containers (<code>TimeStampedData</code>, RFC 5544), and <strong>CAdES-T</strong> embedded timestamps. Supports <strong>RSA</strong>, <strong>RSA-PSS</strong>, and <strong>ECDSA</strong> signatures. <em>(Encrypted <code>EnvelopedData</code> envelopes are not supported).</em></p>
-            </div>
-            <div class="tech-box">
-              <strong>2. Electronic invoices (IT &amp; EU)</strong>
-              <p><strong>FatturaPA (Italy):</strong> ordinary, public-administration, and simplified invoices (<code>FPR12</code>, <code>FPA12</code>, <code>FSM10</code>), rendered in A4 using official <em>AssoSoftware</em> or <em>Italian Revenue Agency</em> XSLT stylesheets, or viewable as raw XML.</p>
-              <p><strong>European formats (EN 16931 &amp; national):</strong> built-in offline A4 rendering for <strong>UBL 2.1</strong> (<strong>Peppol BIS 3.0</strong>, <strong>XRechnung UBL</strong>, <strong>OIOUBL</strong>, <strong>RO e-Factura</strong>, including <strong>Peppol SBDH</strong> envelopes), <strong>UN/CEFACT CII</strong> (<strong>XRechnung CII</strong>, France), <strong>Factur-X / ZUGFeRD 1.0 &amp; 2.x</strong> (including extracting embedded XML from hybrid PDFs on Mac, Windows, and iOS), <strong>Facturae 3.2.x</strong> (Spain, including multi-invoice batches), and <strong>KSeF FA(2)/FA(3)</strong> (Poland).</p>
-            </div>
-            <div class="tech-box">
-              <strong>3. Email, PEC &amp; extracted files</strong>
-              <p><strong>Email &amp; PEC (<code>.eml</code>, <code>postacert.eml</code>):</strong> parses MIME messages, displays headers, body (in a sandboxed view with no scripts or remote tracking images), and PEC certification metadata (<code>daticert.xml</code>), and opens any attachment directly.</p>
-              <p><strong>Built-in viewers:</strong> <strong>PDF</strong> (zoom, thumbnails, search, print), <strong>XML</strong> and <strong>JSON</strong> (pretty-printed with syntax highlighting), <strong>plain text</strong> (UTF-8, UTF-16 with BOM, Windows-1252), and <strong>images</strong> (PNG, JPEG, GIF, BMP, WebP, HEIC/AVIF up to 40 MP). Any other file type is extracted so you can save it or open it with its default app, with safety checks preventing accidental execution of programs or scripts (<code>.exe</code>, <code>.bat</code>, <code>.apk</code>, <code>.sh</code>).</p>
-            </div>
-            <div class="tech-box">
-              <strong>4. Cryptographic checks (on demand)</strong>
-              <p><strong>Integrity &amp; trust chain:</strong> recalculates the message digest and verifies each signer's mathematical signature; builds the certificate chain (fetching missing intermediate certificates via <strong>AIA</strong>) up to system trust roots or official <strong>eIDAS Trusted Lists</strong> (Italian <strong>AgID</strong> list or <strong>all EU member state lists</strong>, including historical service status intervals).</p>
-              <p><strong>Key usage, revocation &amp; timestamps:</strong> checks certificate purpose constraints (<code>Key Usage</code> / <code>EKU</code>), queries <strong>OCSP</strong> responders and <strong>CRL</strong> distribution points for revocation status, and validates <strong>timestamps</strong> (CAdES-T and <code>.m7m</code>, including protected metadata and chained timestamps). <em>Verification provides a detailed technical check and does not replace a legal LTV validation.</em></p>
-            </div>
+        <div class="view" id="v2" role="tabpanel" aria-labelledby="t2" hidden>
+          <div class="thumbs" aria-hidden="true"><i class="on"></i>1<i></i>2<i></i>3</div>
+          <div class="desk"><div class="paper"><div class="sheet">
+            <header><div><h4>Contratto di fornitura</h4><span class="r">Treviso, 2 dicembre 2026</span></div></header>
+            <p class="gap" style="margin-top:4cqw"><b>Tra</b> Falegnameria Aurora S.r.l., con sede a Treviso, e Studio Bianchi, con sede a Padova.</p>
+            <p class="gap"><b>1. Oggetto</b><br>Il fornitore realizza e monta una libreria in rovere su misura, secondo il disegno approvato dalle parti.</p>
+            <p class="gap"><b>2. Tempi</b><br>La consegna avviene entro trenta giorni dalla firma del presente contratto.</p>
+            <p class="gap"><b>3. Corrispettivo</b><br>Il prezzo concordato è di 1.000,00 € oltre IVA, da pagare con bonifico a trenta giorni.</p>
+            <p class="gap"><b>4. Garanzia</b><br>Il fornitore garantisce il lavoro per ventiquattro mesi dalla data di montaggio.</p>
+          </div></div></div>
+          <div class="side">
+            <div class="box"><b>Contenuto</b><p><span>Tipo</span><strong>Documento PDF</strong></p><p><span>Pagine</span><strong>3</strong></p></div>
+            <div class="box"><b>Firmatario</b><p class="seal" style="justify-content:start"><strong>Luca Bianchi</strong></p></div>
+            <div class="fake">Verifica firma…</div>
           </div>
         </div>
-      </details>
-    </div>
 
-    <h2>Support &amp; Development</h2>
-    <div class="support-grid">
-      <div class="card support-card">
-        <div class="card-content">
-          <strong>Got an issue or a question?</strong>
-          <p>Write to me directly to report bugs, suggest file formats, or ask for help. I answer personally to every message.</p>
-        </div>
-        <div class="support-action">
-          <a class="btn-secondary" href="mailto:francesco.tarini@gmail.com?subject=Unwrap%20-%20Support">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>Send me an email</span>
-          </a>
+        <div class="view" id="v3" role="tabpanel" aria-labelledby="t3" style="grid-template-columns:1fr" hidden>
+          <div class="desk"><div class="mail">
+            <h4>Conferma ordine e documenti</h4>
+            <dl><dt>Da</dt><dd>aurora@pec.example</dd><dt>A</dt><dd>studiobianchi@pec.example</dd><dt>Data</dt><dd>14 dicembre 2026, 09:12</dd></dl>
+            <p>Buongiorno, in allegato trovate la fattura e il contratto firmato. Il montaggio è confermato per giovedì mattina.</p>
+            <ul><li><svg class="i"><use href="#clip"/></svg>Fattura 128.xml.p7m<span>Apri</span></li><li><svg class="i"><use href="#clip"/></svg>Contratto.pdf.p7m<span>Apri</span></li></ul>
+          </div></div>
         </div>
       </div>
-      <div class="card support-card">
-        <div class="card-content">
-          <strong>Finding it useful? Buy me a coffee ☕</strong>
-          <p>Unwrap is currently in beta and free, developed independently; it will be supported by voluntary donations and in-app advertising. If it saves you time, a voluntary donation helps keep it up to date.</p>
+      <p class="note">Prova a cambiare scheda. Documenti e nomi sono inventati.</p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-block:clamp(48px,6vw,80px)">
+    <p class="quiet">Un'app sola per aprire</p>
+    <ul class="files"><li>.p7m</li><li>.m7m</li><li>Fatture XML</li><li>PEC ed email</li><li>PDF</li><li>Immagini</li></ul>
+  </section>
+
+  <section class="band soft" id="velocita">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Velocità</span>
+        <h2>Meno passaggi, più tempo per te</h2>
+        <p>Un file firmato dovrebbe aprirsi come tutti gli altri. Con Unwrap è così.</p>
+      </div>
+      <div class="duel">
+        <div class="before">
+          <h3>Il solito giro</h3>
+          <ol>
+            <li><svg class="i"><use href="#cross"/></svg>Apri il programma di firma</li>
+            <li><svg class="i"><use href="#cross"/></svg>Cerchi il file e lo carichi</li>
+            <li><svg class="i"><use href="#cross"/></svg>Aspetti la verifica</li>
+            <li><svg class="i"><use href="#cross"/></svg>Estrai e salvi una copia</li>
+            <li><svg class="i"><use href="#cross"/></svg>Apri la copia con un altro programma</li>
+          </ol>
         </div>
-        <div class="support-action">
-          <a class="donate-btn" href="https://www.paypal.com/paypalme/ftarini" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" x2="6" y1="1" y2="4"/><line x1="10" x2="10" y1="1" y2="4"/><line x1="14" x2="14" y1="1" y2="4"/></svg>
-            <span>Donate with PayPal</span>
-          </a>
+        <div class="after">
+          <h3>Con Unwrap</h3>
+          <p class="big">Doppio clic</p>
+          <ul>
+            <li><svg class="i"><use href="#check"/></svg>Il documento è subito sullo schermo</li>
+            <li><svg class="i"><use href="#check"/></svg>Nessuna copia in giro, salvi solo se vuoi</li>
+          </ul>
         </div>
       </div>
     </div>
+  </section>
 
-    <footer>Unwrap &middot; independent app, developed by <a href="https://tarini.eu/">Francesco Tarini</a> 🇮🇹 &middot; <a href="download.html">Download &amp; Releases</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
-  </div>
+  <section class="band" id="fatture">
+    <div class="wrap split">
+      <div class="cmp">
+        <div class="paper" data-invoice></div>
+        <pre aria-hidden="true" style="clip-path:inset(0 calc(100% - var(--x)) 0 0)">&lt;<i>CedentePrestatore</i>&gt;
+ &lt;<i>DatiAnagrafici</i>&gt;
+  &lt;<i>IdFiscaleIVA</i>&gt;
+   &lt;<i>IdPaese</i>&gt;IT&lt;/<i>IdPaese</i>&gt;
+   &lt;<i>IdCodice</i>&gt;01234567890
+  &lt;/<i>IdFiscaleIVA</i>&gt;
+  &lt;<i>Anagrafica</i>&gt;
+   &lt;<i>Denominazione</i>&gt;Falegnam
+&lt;<i>DatiGeneraliDocumento</i>&gt;
+ &lt;<i>TipoDocumento</i>&gt;TD01&lt;/<i>Tip</i>
+ &lt;<i>Divisa</i>&gt;EUR&lt;/<i>Divisa</i>&gt;
+ &lt;<i>Data</i>&gt;2026-12-14&lt;/<i>Data</i>&gt;
+ &lt;<i>Numero</i>&gt;128/2026&lt;/<i>Nume</i>
+&lt;<i>DettaglioLinee</i>&gt;
+ &lt;<i>NumeroLinea</i>&gt;1&lt;/<i>Numer</i>
+ &lt;<i>Descrizione</i>&gt;Libreria i
+ &lt;<i>Quantita</i>&gt;1.00&lt;/<i>Quant</i>
+ &lt;<i>PrezzoUnitario</i>&gt;800.00
+ &lt;<i>PrezzoTotale</i>&gt;800.00&lt;/
+ &lt;<i>AliquotaIVA</i>&gt;22.00&lt;/<i>A</i>
+&lt;/<i>DettaglioLinee</i>&gt;
+&lt;<i>DatiRiepilogo</i>&gt;
+ &lt;<i>ImponibileImporto</i>&gt;1000.
+ &lt;<i>Imposta</i>&gt;220.00&lt;/<i>Impos</i>
+&lt;/<i>DatiRiepilogo</i>&gt;
+&lt;<i>DatiPagamento</i>&gt;
+ &lt;<i>CondizioniPagamento</i>&gt;TP02
+ &lt;<i>DettaglioPagamento</i>&gt;
+  &lt;<i>ModalitaPagamento</i>&gt;MP05
+  &lt;<i>ImportoPagamento</i>&gt;1220.
+  &lt;<i>IBAN</i>&gt;IT60X0542811101000
+ &lt;/<i>DettaglioPagamento</i>&gt;
+&lt;/<i>DatiPagamento</i>&gt;</pre>
+        <input type="range" id="cmp" min="0" max="100" value="40" aria-label="Confronta il codice XML con la fattura impaginata">
+        <span class="knob" aria-hidden="true"><svg class="i"><use href="#both"/></svg></span>
+      </div>
+      <div class="text">
+        <span class="kicker">Fatture elettroniche</span>
+        <h2>Le fatture tornano a sembrare fatture</h2>
+        <p>Dentro c'è un codice illeggibile. Unwrap lo trasforma in una pagina pulita, con importi, scadenze e IBAN al loro posto.</p>
+        <ul class="ticks">
+          <li><svg class="i"><use href="#check"/></svg>Pronte da leggere, stampare o salvare in PDF</li>
+          <li><svg class="i"><use href="#check"/></svg>Italiane e dei principali formati europei</li>
+          <li><svg class="i"><use href="#check"/></svg>P.IVA e IBAN si copiano senza riscriverli</li>
+          <li><svg class="i"><use href="#check"/></svg>Gli allegati si aprono dalla fattura</li>
+        </ul>
+        <a class="more" href="dettagli.html#fatture">Tutti i formati supportati</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="schede">
+    <div class="wrap split flip">
+      <div class="text">
+        <span class="kicker">Schede e pagine</span>
+        <h2>Tanti documenti aperti, zero confusione</h2>
+        <p>Tieni la fattura in una scheda e il contratto in un'altra. Oppure mettili fianco a fianco e confrontali.</p>
+        <ul class="ticks">
+          <li><svg class="i"><use href="#check"/></svg>Schede o finestre, scegli tu (su Mac e Windows)</li>
+          <li><svg class="i"><use href="#check"/></svg>Miniature per saltare subito alla pagina giusta</li>
+          <li><svg class="i"><use href="#check"/></svg>Documenti lunghi, anche di centinaia di pagine</li>
+          <li><svg class="i"><use href="#check"/></svg>Un file già aperto non si apre due volte</li>
+        </ul>
+        <a class="more" href="dettagli.html#piattaforme">Cosa c'è su ogni dispositivo</a>
+      </div>
+      <div class="pile" aria-hidden="true">
+        <div class="win">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div><b>Contratto.pdf.p7m</b></div></div>
+          <div class="tabs"><span>Contratto</span><span>Preventivo</span><span>Planimetria</span></div>
+          <div class="pages"><div class="thumbs"><i class="on"></i><i></i><i></i></div><div><div class="paper"><div class="sheet"><header><h4>Contratto di fornitura</h4></header><p class="gap" style="margin-top:4cqw"><b>1. Oggetto</b><br>Il fornitore realizza e monta una libreria in rovere su misura, secondo il disegno approvato.</p><p class="gap"><b>2. Tempi</b><br>La consegna avviene entro trenta giorni dalla firma.</p></div></div></div></div>
+        </div>
+        <div class="win">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div><b>Fattura 128.xml.p7m</b></div></div>
+          <div class="tabs"><span>Fattura 128</span><span>Fattura 129</span></div>
+          <div class="pages"><div class="thumbs"><i class="on"></i><i></i></div><div><div class="paper" data-invoice></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band night" id="funzioni">
+    <div class="head">
+      <span class="kicker">Funzioni</span>
+      <h2>Piccola app,<br>un sacco di cose</h2>
+      <p>Tutto quello che ti serve con i documenti di ogni giorno. Tutto incluso.</p>
+    </div>
+    <ul class="rail" id="rail" tabindex="0" aria-label="Funzioni di Unwrap">
+      <li><svg class="i"><use href="#mail"/></svg><h3>PEC ed email</h3><p>Leggi il messaggio e apri gli allegati, anche quelli firmati, con un clic.</p></li>
+      <li><svg class="i"><use href="#stackd"/></svg><h3>Intere cartelle in un colpo</h3><p>Tira fuori i documenti da tanti file insieme e crea anche i PDF delle fatture.</p></li>
+      <li><svg class="i"><use href="#pen"/></svg><h3>Chi ha firmato</h3><p>Nome e dati di chi ha firmato sono lì accanto al documento.</p></li>
+      <li><svg class="i"><use href="#shield"/></svg><h3>Controllo della firma</h3><p>Vuoi vederci chiaro? Premi un pulsante e ottieni un rapporto da salvare in PDF.</p></li>
+      <li><svg class="i"><use href="#find"/></svg><h3>Cerca nel testo</h3><p>Trovi una parola in un PDF, in una fattura o in un messaggio.</p></li>
+      <li><svg class="i"><use href="#pdf"/></svg><h3>PDF e stampa</h3><p>Salva qualsiasi documento in PDF, già diviso in fogli A4.</p></li>
+      <li><svg class="i"><use href="#eye"/></svg><h3>Anteprima al volo</h3><p>Su Mac basta la barra spaziatrice per sbirciare dentro un .p7m.</p></li>
+      <li><svg class="i"><use href="#lock"/></svg><h3>Chiusa a chiave</h3><p>Se vuoi, si apre solo con Touch ID, Face ID o Windows Hello.</p></li>
+      <li><svg class="i"><use href="#books"/></svg><h3>I miei File</h3><p>Su telefono e tablet hai una libreria privata per i tuoi documenti.</p></li>
+    </ul>
+    <div class="arrows">
+      <button class="round" data-go="-1" aria-label="Funzioni precedenti"><svg class="i"><use href="#left"/></svg></button>
+      <button class="round" data-go="1" aria-label="Funzioni successive"><svg class="i"><use href="#right"/></svg></button>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Perché Unwrap</span>
+        <h2>Fatta per chi ha altro da fare</h2>
+      </div>
+      <div class="why">
+        <div><svg class="i"><use href="#gift"/></svg><h3>Gratis davvero</h3><p>Tutte le funzioni, senza pubblicità. Se ti è utile, puoi offrire un caffè.</p></div>
+        <div><svg class="i"><use href="#lock"/></svg><h3>I tuoi file restano tuoi</h3><p>Si aprono sul tuo dispositivo e non vengono inviati a nessuno.</p></div>
+        <div><svg class="i"><use href="#tap"/></svg><h3>Niente da imparare</h3><p>Apri il file e leggi. Non serve sapere cosa sia una firma digitale.</p></div>
+        <div><svg class="i"><use href="#mail"/></svg><h3>Risponde una persona</h3><p>Hai un problema o un'idea? Ti risponde chi sviluppa l'app. <a href="mailto:francesco.tarini@gmail.com?subject=Unwrap%20-%20Assistenza">Scrivimi</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="scarica">
+    <div class="wrap split flip">
+      <div class="text">
+        <span class="kicker">I tuoi dispositivi</span>
+        <h2>Dove lavori tu, c'è Unwrap</h2>
+        <p>Alla scrivania o in giro, i tuoi documenti si aprono allo stesso modo. Scegli il tuo dispositivo e parti.</p>
+        <p style="font-size:16px">Unwrap è in beta e migliora di continuo.</p>
+      </div>
+      <div class="tiles">
+        <a href="download.html"><svg class="i"><use href="#laptop"/></svg><b>Mac</b><span>macOS 27, Apple Silicon</span></a>
+        <a href="download.html"><svg class="i"><use href="#desktop"/></svg><b>Windows</b><span>Windows 11</span></a>
+        <a href="download.html"><svg class="i"><use href="#tablet"/></svg><b>iPhone e iPad</b><span>iOS 18, con TestFlight</span></a>
+        <a href="download.html"><svg class="i"><use href="#phone"/></svg><b>Android</b><span>Android 13 o successivo</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="domande">
+    <div class="wrap">
+      <div class="head"><h2>Domande veloci</h2></div>
+      <div class="faq">
+        <details open><summary>Cos'è un file .p7m?<svg class="i"><use href="#plus"/></svg></summary><p>È un documento chiuso in una busta digitale insieme alla firma di chi l'ha firmato. Dentro può esserci un PDF, una fattura o altro. Unwrap apre la busta e ti mostra il documento.</p></details>
+        <details><summary>È davvero gratis?<svg class="i"><use href="#plus"/></svg></summary><p>Sì. Non ci sono pubblicità, versioni a pagamento o funzioni bloccate. Chi vuole può sostenere lo sviluppo con una donazione libera.</p></details>
+        <details><summary>I miei documenti finiscono online?<svg class="i"><use href="#plus"/></svg></summary><p>No, si aprono sul tuo dispositivo. Unwrap usa Internet solo per poche cose, come cercare aggiornamenti o controllare una firma quando lo chiedi tu, e non invia mai il documento. <a href="dettagli.html#privacy">Quando usa la rete</a></p></details>
+        <details><summary>Il controllo della firma ha valore legale?<svg class="i"><use href="#plus"/></svg></summary><p>No, serve a informarti. Per una validazione con valore legale usa un servizio qualificato. <a href="dettagli.html#firma">Cosa controlla Unwrap</a></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band night cta">
+    <span class="kicker">Pronto?</span>
+    <h2>Il prossimo .p7m aprilo così</h2>
+    <p>Scarica Unwrap, fai doppio clic e leggi. Tutto qui.</p>
+    <a class="btn white" href="download.html">Scarica gratis</a>
+    <small>Per Mac, Windows, Android, iPhone e iPad</small>
+  </section>
 </main>
-<script src="site.js"></script>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="index.html"><img src="icon-256.png" alt="" width="40" height="40"><span>Unwrap</span></a><p>Apre file firmati, fatture elettroniche e PEC. Un'app indipendente, fatta in Italia.</p></div>
+    <div><b>L'app</b><a href="download.html">Scarica</a><a href="#funzioni">Funzioni</a><a href="dettagli.html">Dettagli tecnici</a></div>
+    <div><b>Altro</b><a href="mailto:francesco.tarini@gmail.com?subject=Unwrap%20-%20Assistenza">Assistenza</a><a href="https://www.paypal.com/paypalme/ftarini">Offri un caffè</a><a href="privacy.html">Privacy</a></div>
+  </div>
+  <p>© 2026 <a href="https://tarini.eu/">Francesco Tarini</a></p>
+</footer>
+
+<script src="home.js"></script>
 </body>
 </html>

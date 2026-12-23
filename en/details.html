@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical details — Unwrap</title>
+<meta name="description" content="Formats Unwrap opens, Italian and European invoices, signature checks, timings, requirements, privacy and limits.">
+<link rel="canonical" href="https://unwrapapp.it/en/details.html">
+<link rel="alternate" hreflang="it" href="https://unwrapapp.it/dettagli.html">
+<link rel="alternate" hreflang="en" href="https://unwrapapp.it/en/details.html">
+<link rel="alternate" hreflang="x-default" href="https://unwrapapp.it/dettagli.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unwrap">
+<meta property="og:url" content="https://unwrapapp.it/en/details.html">
+<meta property="og:title" content="Technical details — Unwrap">
+<meta property="og:description" content="Formats Unwrap opens, Italian and European invoices, signature checks, timings, requirements, privacy and limits.">
+<meta property="og:image" content="https://unwrapapp.it/icon.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../icon-256.png">
+<script>try { const t = localStorage.getItem('unwrap-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../home.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="burger" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../icon-256.png" alt="" width="40" height="40"><span>Unwrap</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html#invoices">Invoices</a>
+      <a href="index.html#tabs">Tabs and pages</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#questions">Questions</a>
+      <a href="details.html" aria-current="page">Technical details</a>
+    </nav>
+    <a class="round lang" href="../dettagli.html" lang="it" data-set-lang="it" aria-label="Versione italiana">IT</a>
+    <button class="round" id="theme" aria-label="Switch light or dark theme"><svg class="i"><use href="#moon"/></svg></button>
+    <a class="btn small brandy" href="../download.html">Download free</a>
+    <details class="menu">
+      <summary class="round" aria-label="Menu"><svg class="i"><use href="#burger"/></svg></summary>
+      <nav aria-label="Phone menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#invoices">Invoices</a>
+        <a href="index.html#tabs">Tabs and pages</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#questions">Questions</a>
+        <a href="../dettagli.html" lang="it" data-set-lang="it">Italiano</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="title soft">
+    <div class="wrap">
+      <h1>Technical details</h1>
+      <p>Formats, checks, timings and limits. For anyone who wants to know exactly what happens behind the double-click.</p>
+    </div>
+  </div>
+  <nav class="toc" aria-label="On this page"><div>
+    <a href="#formats">Formats</a><a href="#invoices">Invoices</a><a href="#signature">Signature</a><a href="#timings">Timings</a><a href="#devices">Devices</a><a href="#privacy">Privacy and network</a><a href="#limits">Limits</a>
+  </div></nav>
+
+  <div class="tech">
+    <section id="formats">
+      <h2>Formats it opens</h2>
+      <p>Unwrap recognises the content from the bytes of the file, not the extension. It accepts files up to 256 MB.</p>
+      <table class="stack">
+        <thead><tr><th>Format</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>.p7m</td><td>CAdES / PKCS#7 <code>SignedData</code> envelopes in DER, Base64 and PEM. Nested ones too, up to 5 levels.</td></tr>
+          <tr><td>Detached signatures</td><td>The envelope holds only the signature: Unwrap asks for the original file and checks that it is the one signed.</td></tr>
+          <tr><td>.m7m and .tsd</td><td>Document with a timestamp (<code>TimeStampedData</code>, RFC 5544).</td></tr>
+          <tr><td>.tsr</td><td>Timestamp only (RFC 3161): authority, date, hash and serial number.</td></tr>
+          <tr><td>.eml</td><td>Email and Italian certified email (PEC), with certification data, attachments and a plain text view. Remote images stay blocked until you ask for them.</td></tr>
+          <tr><td>PDF</td><td>Zoom, thumbnails, search, selectable text, password-protected files.</td></tr>
+          <tr><td>XML, JSON, text</td><td>Indented and coloured, with search. UTF-8, UTF-16 and Windows-1252 encodings.</td></tr>
+          <tr><td>Images</td><td>PNG, JPEG, GIF, BMP, WebP, TIFF and HEIC. Some formats depend on the system.</td></tr>
+          <tr><td>Other files</td><td>Save them or open them with the default app. Programs and scripts never start on their own.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="invoices">
+      <h2>E-invoices</h2>
+      <p>Italian invoices use the official AssoSoftware or Agenzia delle Entrate (Italian Revenue Agency) stylesheets. Unwrap downloads one the first time, after you allow it. European invoices use a built-in layout and download nothing.</p>
+      <table class="stack">
+        <thead><tr><th>Format</th><th>Where it is used</th><th>Variants</th></tr></thead>
+        <tbody>
+          <tr><td>FatturaPA</td><td>Italy</td><td>Standard, public administration, simplified (FPR12, FPA12, FSM10)</td></tr>
+          <tr><td>UBL 2.1</td><td>Peppol network, Germany, Denmark, Romania</td><td>BIS Billing 3.0, XRechnung, OIOUBL, RO e-Factura, SBDH envelopes</td></tr>
+          <tr><td>UN/CEFACT CII</td><td>Germany, France</td><td>XRechnung CII</td></tr>
+          <tr><td>Factur-X, ZUGFeRD</td><td>France, Germany</td><td>1.0 and 2.x, also inside a PDF</td></tr>
+          <tr><td>Facturae</td><td>Spain</td><td>3.2.x, also with several invoices in one file</td></tr>
+          <tr><td>KSeF</td><td>Poland</td><td>FA(2) and FA(3)</td></tr>
+        </tbody>
+      </table>
+      <h3>Several invoices in one file</h3>
+      <p>For Facturae files, a selector lets you choose which one to view. On Mac it works with FatturaPA too.</p>
+      <h3>Attachments</h3>
+      <p>Files embedded in an invoice can be opened and saved, one by one or all together. Unwrap also reads ZIP attachments that hold a single file.</p>
+    </section>
+
+    <section id="signature">
+      <h2>Signature verification</h2>
+      <p>Signer details appear right away, read from the certificate and not yet verified. The check starts only when you press “Verify Signature”. You can save the result as an A4 PDF.</p>
+      <table class="stack">
+        <thead><tr><th>Check</th><th>What it looks at</th></tr></thead>
+        <tbody>
+          <tr><td>Integrity</td><td>Has the document stayed the same since it was signed? RSA, RSA-PSS and ECDSA algorithms.</td></tr>
+          <tr><td>Certificates</td><td>Does the chain reach a system root or the eIDAS Trusted Lists, Italian or EU-wide?</td></tr>
+          <tr><td>Certificate usage</td><td>Is the certificate meant for signing documents?</td></tr>
+          <tr><td>Revocation</td><td>Current status of the certificate, from OCSP and CRL services.</td></tr>
+          <tr><td>Timestamps</td><td>Signature, match with the data and trust in the authority (CAdES-T and .m7m).</td></tr>
+          <tr><td>Countersignatures</td><td>Each signature placed on top of another gets its own check.</td></tr>
+          <tr><td>Weak algorithms</td><td>A warning for outdated algorithms and keys, such as SHA-1 or RSA under 2048 bits.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="timings">
+      <h2>Measured timings</h2>
+      <div class="figs">
+        <div><b>7 ms</b><span>to extract a 400-page PDF from a .p7m (6.6 MB)</span></div>
+        <div><b>40 ms</b><span>to extract a 40 MB PDF</span></div>
+        <div><b>110 ms</b><span>roughly, to show the first invoice, once you have opened some before</span></div>
+      </div>
+      <p>Development measurements on a Mac, September 2026. Since then every file is read in an isolated process, which adds about 7 ms per request. Timings vary with the computer and the document.</p>
+    </section>
+
+    <section id="devices">
+      <h2>What's on each device</h2>
+      <p>Opening, invoices, PEC, search, signature verification, PDF and batch extraction are everywhere. Here are the differences.</p>
+      <table class="stack" id="matrix">
+        <thead><tr><th>Feature</th><th>Mac</th><th>Windows</th><th>iPhone and iPad</th><th>Android</th></tr></thead>
+        <tbody>
+          <tr><td>Tabs</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Multiple windows</td><td>Yes</td><td>Yes</td><td>On iPad</td><td>Coming to tablets</td></tr>
+          <tr><td>Detach a tab</td><td>Yes</td><td>Coming soon</td><td>No</td><td>No</td></tr>
+          <tr><td>Preview in the file manager</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+          <tr><td>“My Files” library</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>App lock</td><td>Touch ID or password</td><td>Windows Hello</td><td>Face ID, Touch ID or passcode</td><td>Coming soon</td></tr>
+          <tr><td>Updates</td><td>In the app</td><td>In the app</td><td>TestFlight</td><td>In the app</td></tr>
+          <tr><td>Requirements</td><td>macOS 27, Apple Silicon</td><td>Windows 11, x64 or ARM64</td><td>iOS or iPadOS 18</td><td>Android 13</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy and network</h2>
+      <p>Documents open in memory, on your device. They are never sent anywhere. The app has no ads and no tracking. Unwrap goes online only in these cases.</p>
+      <table class="stack">
+        <thead><tr><th>When</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>First Italian invoice</td><td>Downloads the stylesheet, after you allow it.</td></tr>
+          <tr><td>Signature verification</td><td>Contacts Trusted Lists and revocation services. Only certificate data is sent.</td></tr>
+          <tr><td>Images in an email</td><td>Loads them only if you press “Load images”.</td></tr>
+          <tr><td>Updates</td><td>Checks once a month. You can change how often or turn it off.</td></tr>
+          <tr><td>External links</td><td>They open in the browser when you click them.</td></tr>
+        </tbody>
+      </table>
+      <h3>Suspicious files</h3>
+      <p>On Mac, Windows and Android, files are read in a separate process. Invoices and emails are shown without running scripts.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Limits to know about</h2>
+      <p>Signature verification is informational: it is not legally valid validation and does not cover long-term validation (LTV).</p>
+      <p>Encrypted envelopes are recognised but not opened, because they need the recipient's key.</p>
+      <p>The formatted invoice is a readable view. Unwrap does not check that the data is correct and does not recalculate totals.</p>
+      <p>The Windows installer does not have an Authenticode signature yet, so Windows may show a warning.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="index.html"><img src="../icon-256.png" alt="" width="40" height="40"><span>Unwrap</span></a><p>Opens signed files, e-invoices and certified email. An independent app, made in Italy.</p></div>
+    <div><b>The app</b><a href="../download.html">Download</a><a href="index.html#features">Features</a><a href="details.html">Technical details</a></div>
+    <div><b>More</b><a href="mailto:francesco.tarini@gmail.com?subject=Unwrap%20-%20Support">Support</a><a href="https://www.paypal.com/paypalme/ftarini">Buy me a coffee</a><a href="../privacy.html">Privacy</a></div>
+  </div>
+  <p>© 2026 <a href="https://tarini.eu/">Francesco Tarini</a></p>
+</footer>
+
+<script src="../home.js"></script>
+</body>
+</html>
