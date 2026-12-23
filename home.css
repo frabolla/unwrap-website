@@ -1,5 +1,4 @@
-/* Home e dettagli tecnici, in italiano e in inglese (en/).
-   Download e privacy usano site.css; i colori sono gli stessi. */
+/* Stile di tutto il sito, in italiano e in inglese (en/). */
 
 :root {
   color-scheme: light dark;
@@ -268,6 +267,30 @@ html.smooth { scroll-behavior: smooth; }
 .foot > p a { color: inherit; }
 .foot > p { max-width: 1180px; margin: 40px auto 0; padding-top: 22px; border-top: 1px solid #1e2d47; font-size: 14px; }
 
+/* Pagina di download */
+.gets { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; max-width: 1040px; margin: clamp(40px, 5vw, 60px) auto clamp(30px, 5vw, 70px); text-align: left; }
+.get { padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: var(--surface); border: 1px solid var(--border); }
+.get:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.get > .i { width: 46px; height: 46px; stroke-width: 1.4; color: var(--accent); }
+.get h2 { margin: 14px 0 4px; font-size: 30px; }
+.get p { margin-top: 14px; }
+.get .req { margin-top: 0; font-size: 15px; color: var(--muted); }
+.get .btn { width: 100%; margin: 22px 0 12px; padding: 0 16px; }
+.get details { margin-top: 20px; border-top: 1px solid var(--border); }
+.get summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-weight: 600; cursor: pointer; list-style: none; }
+.get summary::-webkit-details-marker { display: none; }
+.get summary .i { color: var(--gold); transition: rotate .2s; }
+.get [open] summary .i { rotate: 45deg; }
+.get ol { margin: 0; padding: 0 0 6px 20px; font-size: 16px; }
+.get li { padding: 0 0 10px 4px; }
+
+/* Privacy */
+.tech.policy section { padding-block: clamp(30px, 4vw, 44px); }
+.tech.policy section > p, .uses li { max-width: 74ch; color: var(--fg); }
+.uses { list-style: none; padding: 0; margin: 22px 0; }
+.uses li { padding: 18px 0; border-top: 1px solid var(--border); }
+.uses li > strong { display: block; margin-bottom: 4px; font-size: 18px; }
+
 /* Pagina dei dettagli tecnici */
 .title { position: relative; padding: clamp(48px, 6vw, 80px) var(--gutter); }
 .title .wrap { max-width: 1040px; }
@@ -314,12 +337,13 @@ html.smooth { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .btn:not(.small) { width: 100%; max-width: 360px; }
+  .get .btn { max-width: none; }
   .stage .win { height: 470px; }
   .view { grid-template-columns: 1fr; }
   .view .thumbs, .stage .bar em { display: none; }
   .desk { padding: 16px 14px 0; }
   .tabs button { padding: 0 8px; }
-  .duel, .figs, .foot .wrap { grid-template-columns: 1fr; }
+  .duel, .figs, .gets, .foot .wrap { grid-template-columns: 1fr; }
   .tiles a { padding: 20px 18px; }
   .pile { aspect-ratio: .98; }
   .pile .win { width: 84%; }

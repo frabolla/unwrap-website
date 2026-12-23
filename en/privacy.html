@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Unwrap</title>
+<meta name="description" content="Unwrap privacy policy: documents open on your device and are never sent anywhere. No account, ads or tracking.">
+<link rel="canonical" href="https://unwrapapp.it/en/privacy.html">
+<link rel="alternate" hreflang="it" href="https://unwrapapp.it/privacy.html">
+<link rel="alternate" hreflang="en" href="https://unwrapapp.it/en/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://unwrapapp.it/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unwrap">
+<meta property="og:url" content="https://unwrapapp.it/en/privacy.html">
+<meta property="og:title" content="Privacy — Unwrap">
+<meta property="og:description" content="Unwrap privacy policy: documents open on your device and are never sent anywhere. No account, ads or tracking.">
+<meta property="og:image" content="https://unwrapapp.it/icon.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../icon-256.png">
+<script>try { const t = localStorage.getItem('unwrap-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../home.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="burger" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../icon-256.png" alt="" width="40" height="40"><span>Unwrap</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html#invoices">Invoices</a>
+      <a href="index.html#tabs">Tabs and pages</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#questions">Questions</a>
+      <a href="details.html">Technical details</a>
+    </nav>
+    <a class="round lang" href="../privacy.html" lang="it" data-set-lang="it" aria-label="Versione italiana">IT</a>
+    <button class="round" id="theme" aria-label="Switch light or dark theme"><svg class="i"><use href="#moon"/></svg></button>
+    <a class="btn small brandy" href="download.html">Download free</a>
+    <details class="menu">
+      <summary class="round" aria-label="Menu"><svg class="i"><use href="#burger"/></svg></summary>
+      <nav aria-label="Phone menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#invoices">Invoices</a>
+        <a href="index.html#tabs">Tabs and pages</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#questions">Questions</a>
+        <a href="../privacy.html" lang="it" data-set-lang="it">Italiano</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="title soft">
+    <div class="wrap">
+      <h1>Privacy Policy — Unwrap</h1>
+      <p>Last updated: December 2026</p>
+    </div>
+  </div>
+  <nav class="toc" aria-label="On this page"><div>
+    <a href="#data">Data</a><a href="#files">Files</a><a href="#network">Network</a><a href="#permissions">Permissions</a><a href="#website">Website and support</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a>
+  </div></nav>
+
+  <div class="tech policy">
+    <section>
+      <p>Unwrap is an app for macOS, Windows, Android, and iOS/iPadOS that opens <code>.p7m</code> and
+      <code>.m7m</code> files (signed CAdES/PKCS#7 envelopes and timestamped containers), electronic
+      invoices (Italian and European), and email/PEC messages (<code>.eml</code>), showing their
+      content right away. This page describes what data the app processes and how.</p>
+    </section>
+
+    <section id="data">
+      <h2>No collection of your documents or personal data</h2>
+      <p>Unwrap does <strong>not collect, transmit, or sell</strong> any
+      personal data or the documents you open. There are no accounts and no files are ever uploaded
+      to external servers. The app is currently in beta and free, contains no ads, and its development is
+      supported only by voluntary donations.</p>
+    </section>
+
+    <section id="files">
+      <h2>File processing</h2>
+      <p>Opening and extracting <code>.p7m</code>, <code>.m7m</code>, electronic invoices, and
+      <code>.eml</code> messages happens <strong>entirely on your device</strong> (computer, phone, or tablet).
+      Files you open never leave the device. Extracted content stays in memory and is only written to disk
+      or device storage when you choose to save, export, add it to the local <em>My Files</em> library (on iOS and Android),
+      or open it with another app. An email message (<code>.eml</code>) is read in a closed view, with no scripts and no
+      network images (unless explicitly loaded where supported), and showing it needs no copy on disk; an attachment you open from a message
+      or pass to another app is copied to the app's private temporary folder, which is emptied at every launch.</p>
+      <p>On Mac and Windows, &ldquo;Show in Finder / in folder&rdquo; and dragging to other apps also create
+      local temporary copies in a private app folder that is emptied at every launch.</p>
+    </section>
+
+    <section id="network">
+      <h2>When the app uses the network</h2>
+      <p>Unwrap requests network access only for these features. In versions downloaded from the website,
+      the update check is on by default and can be turned off; the other network features run only when
+      you use them:</p>
+    <ul class="uses">
+      <li><strong>Italian electronic invoices (FatturaPA)</strong> On first use, after your consent, it downloads the
+      public stylesheet once to render the invoice and caches it locally on your device. The
+      source is the one selected in the app's settings:
+      <a href="https://www.assosoftware.it">assosoftware.it</a>
+      or the Italian Revenue Agency
+      (<a href="https://www.fatturapa.gov.it">fatturapa.gov.it</a>).
+      No file data is sent, only the request to download the stylesheet. European e-invoices (UBL/Peppol, XRechnung, CII, Factur-X/ZUGFeRD, Facturae, KSeF)
+      are formatted directly by the app offline without downloading anything.</li>
+      <li><strong>Verify signature…</strong> (on-demand feature): queries
+      certificate authorities' OCSP/CRL services, fetches missing intermediate certificates (AIA),
+      and checks the eIDAS Trusted Lists (Italian AgID or EU) to verify the validity of the document's signing certificate.
+      These requests concern only the document's certificate, never the document itself or your identity.</li>
+      <li><strong>App updates on Windows and Android</strong> (in versions downloaded from the website): at the frequency you choose in
+      Settings (by default once a month; you can pick daily, weekly, or never), the
+      app reads a small descriptor file from the GitHub releases page. No documents and no
+      information about your device are sent; as with any web request, GitHub
+      can see the IP address. If a new version exists, the app downloads and proposes installing it
+      only if you confirm, verifying the package integrity and signature.</li>
+      <li><strong>App updates on Mac</strong> (only in the version downloaded from the
+      website, not the Mac App Store one): the app checks for a newer version
+      using Sparkle, an open-source update component. At the frequency you
+      choose in Settings (by default once a month; you can pick daily, weekly,
+      or never), it downloads a small public list from
+      <a href="https://unwrapapp.it/appcast.xml">unwrapapp.it/appcast.xml</a>.
+      No personal data, no documents, and no information about your Mac are
+      sent (Sparkle does not send the &ldquo;system profile&rdquo;); as with any web
+      request, the server hosting the file can see the IP address. If a new
+      version exists, the app downloads it from GitHub only if you confirm.
+      If you choose &ldquo;Never&rdquo;, the app makes no check until you press
+      &ldquo;Check for Updates…&rdquo;. Every update is verified with a digital signature
+      before it is installed.</li>
+      <li><strong>&ldquo;Donate&rdquo; and support links</strong> Opens the system browser to an
+      external PayPal page (handled by PayPal, not by Unwrap) or your email app.</li>
+    </ul>
+      <p>If you don't use these features (and, in the versions downloaded from the website, choose
+      &ldquo;Never&rdquo; for updates), the app makes no network requests for reading files. The Quick Look extensions (Finder preview on Mac and Files preview on iOS) have no
+      network access.</p>
+    </section>
+
+    <section id="permissions">
+      <h2>System permissions and local storage</h2>
+      <p>On <strong>Mac</strong> and <strong>iOS / iPadOS</strong>, Unwrap runs in an <strong>App Sandbox</strong> and only accesses
+      files you explicitly open or import. It has no generic disk access and does not read other
+      files or folders.</p>
+      <p>On <strong>Android</strong>, Unwrap only requests the Internet permission (solely for the optional features listed above)
+      and only accesses files you explicitly open via the system picker or from other apps; the internal <em>My Files</em> library
+      lives inside the app's private storage.</p>
+      <p>On <strong>Windows</strong>, Unwrap is a regular desktop application: installation
+      requires administrator confirmation and settings are stored on your computer in the
+      <code>%APPDATA%\Unwrap</code> folder.</p>
+    </section>
+
+    <section id="website">
+      <h2>Website and support</h2>
+      <p>This website is hosted on GitHub Pages: as with any web request, GitHub
+      can see the IP address. The site uses no profiling cookies and no analytics; the
+      language and theme you choose are stored only in your browser.</p>
+      <p>If you write to me for support, I use your email address and what you
+      write only to reply to you.</p>
+    </section>
+
+    <section id="children">
+      <h2>Children</h2>
+      <p>Unwrap is not directed at children and does not knowingly collect
+      data from children.</p>
+    </section>
+
+    <section id="changes">
+      <h2>Changes to this policy</h2>
+      <p>Any updates will be posted on this same page, with the &ldquo;last
+      updated&rdquo; date at the top.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Questions about this privacy policy: <a href="mailto:francesco.tarini@gmail.com?subject=Unwrap%20-%20Privacy">francesco.tarini@gmail.com</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="index.html"><img src="../icon-256.png" alt="" width="40" height="40"><span>Unwrap</span></a><p>Opens signed files, e-invoices and certified email. An independent app, made in Italy.</p></div>
+    <div><b>The app</b><a href="download.html">Download</a><a href="index.html#features">Features</a><a href="details.html">Technical details</a></div>
+    <div><b>More</b><a href="mailto:francesco.tarini@gmail.com?subject=Unwrap%20-%20Support">Support</a><a href="https://www.paypal.com/paypalme/ftarini">Buy me a coffee</a><a href="privacy.html">Privacy</a></div>
+  </div>
+  <p>© 2026 <a href="https://tarini.eu/">Francesco Tarini</a></p>
+</footer>
+
+<script src="../home.js"></script>
+</body>
+</html>

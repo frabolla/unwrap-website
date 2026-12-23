@@ -8,10 +8,18 @@
     if (e.target.closest('a[href^="#"]')) root.classList.add('smooth');
   });
 
-  // La lingua scelta vale anche per download e privacy (site.js legge la stessa chiave).
+  // La lingua scelta si ricorda: le pagine italiane rimandano a quelle inglesi.
   const keepLang = lang => { try { localStorage.setItem('unwrap-lang', lang); } catch (e) {} };
   if (root.lang === 'en') keepLang('en');
   all('[data-set-lang]').forEach(a => a.addEventListener('click', () => keepLang(a.dataset.setLang)));
+
+  // Un link alle istruzioni (per esempio download.html#windows-it) le apre.
+  const openTarget = () => {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el?.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'center' }); }
+  };
+  openTarget();
+  addEventListener('hashchange', openTarget);
 
   // Tema chiaro / scuro: stessa chiave del sito attuale.
   const themeButton = document.getElementById('theme');
