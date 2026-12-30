@@ -105,6 +105,8 @@
       senza immagini dalla rete (salvo caricamento esplicito ove previsto) né script, e per mostrarlo non serve alcuna copia su
       disco; l'allegato che apri da un messaggio o un file passato a un'altra app viene copiato, per il tempo
       dell'uso, nella cartella temporanea privata dell'app, svuotata a ogni avvio.</p>
+      <p>Su Android il file ricevuto si copia in un'area che vive solo in memoria. Le copie che scegli di
+      conservare in <em>I miei File</em> non entrano nei backup né nel trasferimento a un telefono nuovo.</p>
       <p>Su Mac e Windows, anche «Mostra nel Finder / nella cartella» e il trascinamento verso altre
       app creano copie temporanee locali, in una cartella privata dell'app
       svuotata a ogni avvio.</p>
@@ -132,13 +134,20 @@
       per controllare la validità del certificato di firma del documento.
       Queste richieste riguardano esclusivamente il certificato del documento, mai il documento stesso né la tua
       identità.</li>
-      <li><strong>Aggiornamenti dell'app su Windows e Android</strong> (nelle versioni scaricate dal sito): con la frequenza che
+      <li><strong>Aggiornamenti dell'app su Windows</strong> (nella versione scaricata dal sito): con la frequenza che
       scegli nelle Impostazioni (di serie, una volta al mese; puoi scegliere ogni
       giorno, ogni settimana o mai), l'app legge un piccolo file descrittore dalla pagina delle
       release su GitHub. Non viene inviato alcun documento né informazioni sul tuo
       dispositivo; come per ogni richiesta web, GitHub può vedere l'indirizzo IP. Se
       c'è una versione nuova, l'app la scarica e ne propone l'installazione solo se confermi,
       verificando l'integrità e la firma del pacchetto.</li>
+      <li><strong>Aggiornamenti dell'app su Android</strong> (solo nella versione scaricata dal sito, non in
+      quella di Google Play): con la frequenza che scegli nelle Impostazioni (di serie, una volta al mese;
+      puoi scegliere ogni giorno, ogni settimana o mai), l'app legge un piccolo file da
+      <a href="https://unwrapapp.it/android/aggiornamento.txt">unwrapapp.it/android/aggiornamento.txt</a>.
+      Non viene inviato alcun documento né alcun dato personale; come per ogni richiesta web, il server che
+      ospita il file può vedere l'indirizzo IP. Se c'è una versione nuova, l'app la scarica da GitHub e la
+      installa solo se confermi, dopo averne controllato l'impronta e la firma.</li>
       <li><strong>Aggiornamenti dell'app su Mac</strong> (solo nella versione scaricata
       dal sito, non in quella del Mac App Store): l'app controlla se esiste
       una versione più recente con Sparkle, un componente open source di
@@ -153,6 +162,12 @@
       Se scegli «Mai», l'app non fa alcun controllo finché non premi
       «Cerca aggiornamenti…». Ogni aggiornamento è verificato con una firma
       digitale prima di essere installato.</li>
+      <li><strong>Immagini dalla rete nei messaggi email</strong>: all'apertura di un messaggio
+      <code>.eml</code> o PEC le immagini esterne sono bloccate. Solo se premi «Carica immagini» in quel
+      messaggio, l'app le scarica dai siti che le ospitano, che possono vedere l'indirizzo IP; il mittente può
+      così accorgersi che hai aperto il messaggio. Il contenuto del messaggio non viene inviato.</li>
+      <li><strong>Collegamenti nei documenti e nei messaggi</strong>: si aprono nel browser di sistema solo
+      se li scegli tu; da lì in poi vale l'informativa del sito che apri.</li>
       <li><strong>Link "Dona" e assistenza</strong> Apre il browser di sistema su una
       pagina PayPal esterna (gestita da PayPal, non da Unwrap) o sul tuo client email.</li>
     </ul>
@@ -166,9 +181,13 @@
       <p>Su <strong>Mac</strong> e su <strong>iOS / iPadOS</strong>, Unwrap gira in <strong>App Sandbox</strong> e accede solo ai file
       che apri o importi esplicitamente. Non ha accesso generico al disco e
       non legge altri file o cartelle.</p>
-      <p>Su <strong>Android</strong>, Unwrap richiede come unico permesso l'accesso a Internet (per le sole funzioni indicate sopra)
-      e accede esclusivamente ai file che apri tramite il selettore di sistema o da altre app; la libreria interna <em>I miei File</em>
-      risiede nella memoria privata dell'app.</p>
+      <p>Su <strong>Android</strong>, Unwrap ha il permesso di accesso a Internet (per le sole funzioni indicate sopra)
+      e, nelle versioni con il blocco dell'app, quello di usare il sensore biometrico, solo se attivi il blocco:
+      impronte, volto e codici restano al sistema e Unwrap non li vede. La versione scaricata dal sito ha in più
+      il permesso di proporre l'installazione dei propri aggiornamenti. L'app accede esclusivamente ai file che apri tramite il selettore di sistema o da altre app; la libreria interna <em>I miei File</em>
+      risiede nella memoria privata dell'app. Se installi Unwrap da Google Play e hai scelto di condividere i
+      dati diagnostici con Google, Android può inviare a Google e allo sviluppatore statistiche anonime sui
+      crash: lo fa il sistema, non Unwrap.</p>
       <p>Su <strong>Windows</strong>, Unwrap è una normale applicazione desktop: l'installazione
       richiede la conferma dell'amministratore e le impostazioni sono salvate sul computer nella cartella
       <code>%APPDATA%\Unwrap</code>.</p>

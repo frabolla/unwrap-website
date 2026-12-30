@@ -94,6 +94,8 @@
       or open it with another app. An email message (<code>.eml</code>) is read in a closed view, with no scripts and no
       network images (unless explicitly loaded where supported), and showing it needs no copy on disk; an attachment you open from a message
       or pass to another app is copied to the app's private temporary folder, which is emptied at every launch.</p>
+      <p>On Android the received file is copied to an area that lives only in memory. The copies you choose to
+      keep in <em>My Files</em> are not included in backups or in the transfer to a new phone.</p>
       <p>On Mac and Windows, &ldquo;Show in Finder / in folder&rdquo; and dragging to other apps also create
       local temporary copies in a private app folder that is emptied at every launch.</p>
     </section>
@@ -116,12 +118,19 @@
       certificate authorities' OCSP/CRL services, fetches missing intermediate certificates (AIA),
       and checks the eIDAS Trusted Lists (Italian AgID or EU) to verify the validity of the document's signing certificate.
       These requests concern only the document's certificate, never the document itself or your identity.</li>
-      <li><strong>App updates on Windows and Android</strong> (in versions downloaded from the website): at the frequency you choose in
+      <li><strong>App updates on Windows</strong> (in the version downloaded from the website): at the frequency you choose in
       Settings (by default once a month; you can pick daily, weekly, or never), the
       app reads a small descriptor file from the GitHub releases page. No documents and no
       information about your device are sent; as with any web request, GitHub
       can see the IP address. If a new version exists, the app downloads and proposes installing it
       only if you confirm, verifying the package integrity and signature.</li>
+      <li><strong>App updates on Android</strong> (only in the version downloaded from the website, not the
+      Google Play one): at the frequency you choose in Settings (by default once a month; you can pick daily,
+      weekly, or never), the app reads a small file from
+      <a href="https://unwrapapp.it/android/aggiornamento.txt">unwrapapp.it/android/aggiornamento.txt</a>.
+      No documents and no personal data are sent; as with any web request, the server hosting the file can see
+      the IP address. If a new version exists, the app downloads it from GitHub and installs it only if you
+      confirm, after checking its fingerprint and signature.</li>
       <li><strong>App updates on Mac</strong> (only in the version downloaded from the
       website, not the Mac App Store one): the app checks for a newer version
       using Sparkle, an open-source update component. At the frequency you
@@ -135,6 +144,12 @@
       If you choose &ldquo;Never&rdquo;, the app makes no check until you press
       &ldquo;Check for Updates…&rdquo;. Every update is verified with a digital signature
       before it is installed.</li>
+      <li><strong>Remote images in email messages</strong>: when you open an <code>.eml</code> or PEC message,
+      external images are blocked. Only if you press &ldquo;Load images&rdquo; in that message does the app
+      download them from the sites that host them, which can see the IP address; the sender may then notice
+      that you opened the message. The content of the message is not sent.</li>
+      <li><strong>Links in documents and messages</strong>: they open in the system browser only if you choose
+      to; from then on, the privacy policy of the site you open applies.</li>
       <li><strong>&ldquo;Donate&rdquo; and support links</strong> Opens the system browser to an
       external PayPal page (handled by PayPal, not by Unwrap) or your email app.</li>
     </ul>
@@ -148,9 +163,13 @@
       <p>On <strong>Mac</strong> and <strong>iOS / iPadOS</strong>, Unwrap runs in an <strong>App Sandbox</strong> and only accesses
       files you explicitly open or import. It has no generic disk access and does not read other
       files or folders.</p>
-      <p>On <strong>Android</strong>, Unwrap only requests the Internet permission (solely for the optional features listed above)
-      and only accesses files you explicitly open via the system picker or from other apps; the internal <em>My Files</em> library
-      lives inside the app's private storage.</p>
+      <p>On <strong>Android</strong>, Unwrap has permission to access the Internet (solely for the optional features listed above)
+      and, in versions with the app lock, to use the biometric sensor, only if you turn the lock on: fingerprints,
+      face, and codes stay with the system and Unwrap never sees them. The version downloaded from the website
+      also has permission to offer to install its own updates. The app only accesses files you explicitly open via the system picker or from other apps; the internal <em>My Files</em> library
+      lives inside the app's private storage. If you install Unwrap from Google Play and chose to share
+      diagnostic data with Google, Android may send Google and the developer anonymous crash statistics: this is
+      done by the system, not by Unwrap.</p>
       <p>On <strong>Windows</strong>, Unwrap is a regular desktop application: installation
       requires administrator confirmation and settings are stored on your computer in the
       <code>%APPDATA%\Unwrap</code> folder.</p>

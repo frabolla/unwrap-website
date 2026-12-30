@@ -1,0 +1,5 @@
+versione=1.0
+build=22
+apk=https://github.com/frabolla/unwrap-android-release/releases/download/v1.0-beta/Unwrap-1.0-22-sito.apk
+sha256=d5bcbc9fb97ea2a3cc1abe5ac50d0d2a707db9273743fcfd2be8278fc4ec4e65
+firma=dEmAW9GihVJjFGROjtzBX4+d7qFvf/vk+kRPiG5o+ePgZJ4wXGsIHs/Xuk10PPYvg8e3TzEnuCRPmJWgBzvxBg==
